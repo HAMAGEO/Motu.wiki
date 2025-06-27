@@ -1,5 +1,5 @@
 ## 소개
-🌟 [서비스 소개]()
+🌟 [서비스 소개](https://github.com/HAMAGEO/.github/wiki)
 
 ✏️ [기획]()
 
