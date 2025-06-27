@@ -1,7 +1,7 @@
 ## 소개
-🌟 [서비스 소개](https://github.com/HAMAGEO/.github/wiki)
-✏️ [기획]()
-🎨 [디자인]()
+🌟 [서비스 소개](https://github.com/HAMAGEO/.github/wiki) <br/>
+✏️ [기획]() <br/>
+🎨 [디자인]() <br/>
 
 ## 개발 일지
 ### [공통]하마아거🐽
