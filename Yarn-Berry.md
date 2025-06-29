@@ -58,7 +58,6 @@
 1. Yarn Berry로 전환
 ``` bash
 yarn set version berry
-yarn set version stable // 안정 버전
 ```
 2. 의존성 설치
 ``` bash
