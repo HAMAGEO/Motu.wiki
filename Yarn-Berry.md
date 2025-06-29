@@ -64,6 +64,27 @@ node_modules 폴더를 전체 스캔하거나 순회하는 대신, 단일 매핑
 - CLI 플래그 대신 설정 파일인 .yarnrc.yml로 대부분 커스터마이징 가능하다.
 - 레지스트리, 플러그인 경로, PnP 옵션 등 통합 관리가 가능하다.
 
+**.yarnrc.yml로 가능한 커스터마이징**
+``` yaml
+nodeLinker: "pnp"               # PnP vs node_modules 선택
+yarnPath: ".yarn/releases/yarn-berry.cjs" # 사용할 Yarn 바이너리 지정
+cacheFolder: ".yarn/cache"      # 의존성 ZIP 캐시 위치
+enableConstraintsChecks: true   # 설치 후 자동 의존성 제약 검사 실행
+enableImmutableInstalls: true   # CI 환경에서 lockfile 변경 방지
+enableHardenedMode: false       # 레지스트리 무결성 검증 (Pull Request 전용)
+enableGlobalCache: true         # 전역 캐시 폴더 공유 여부
+enableOfflineMode: false        # 네트워크 요청 금지 모드
+httpTimeout: 600000             # 네트워크 타임아웃(ms)
+networkConcurrency: 8           # 동시 네트워크 요청 수
+npmScopes:                      # 스코프별 레지스트리 설정
+  my-org:
+    npmRegistryServer: "https://registry.my-org.com"
+plugins:                        # 플러그인 추가
+  - path: .yarn/plugins/@yarnpkg/plugin-workspace-tools.cjs
+  - path: .yarn/plugins/@yarnpkg/plugin-constraints.cjs
+
+```
+
 ### 6. 제약 및 정책
 - 의존성 규칙 검사를 통해 특정 버전 이하 패키지가 사용 금지되는지를 알 수 있다.
 - 커밋 전 자동으로 검사해 빌드 안정성과 보안성을 강화한다.
