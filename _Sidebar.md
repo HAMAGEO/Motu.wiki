@@ -21,7 +21,7 @@
 
 ## 학습 정리
 **[공통]하마아거🐽** <br/>
-[Yarn Berry란 무엇일까](https://github.com/HAMAGEO/.github/wiki/Yarn-Berry란-무엇일까) <br/>
+[🫐 Yarn Berry란 무엇일까](https://github.com/HAMAGEO/.github/wiki/Yarn-Berry란-무엇일까) <br/>
 
 **[FE]아거🐊** <br/>
 
