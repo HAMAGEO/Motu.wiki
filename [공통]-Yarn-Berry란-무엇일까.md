@@ -113,3 +113,6 @@ plugins:
   - path: .yarn/plugins/@yarnpkg/plugin-workspace-tools.cjs
   - path: .yarn/plugins/@yarnpkg/plugin-version.cjs
 ```
+
+## 👀 Yarn Berry 더 알아보기
+- [node_modules로부터 우리를 구원해 줄 Yarn Berry](https://toss.tech/article/node-modules-and-yarn-berry)
