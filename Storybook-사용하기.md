@@ -74,7 +74,7 @@ export const Primary: Story = {
 
 ## 🪴 어떻게 잘 활용할 수 있을까?
 
-### play() 함수
+### 1. play() 함수
 > @storybook/test 환경에서 사용하며, **실제 유저 동작을 자동 시뮬레이션할 수 있게 해주는 테스트 함수**이다.
 
 **사용 예시**
@@ -114,7 +114,7 @@ export const ClickTest = {
 - userEvent.click(button): within()으로 DOM 안의 button을 가져와 해당 button 클릭을 시뮬레이션
 - expect(button).toHaveTextContent('다시 클릭'): 버튼 안에 '클릭'이라는 글자가 사용자가 클릭 후 '다시 클릭'으로 변경되었는지 검사
 
-### parameters
+### 2. parameters
 > Story 별로 렌더링 방식, 레이아웃, 배경, 뷰포트 등 Storybook UI 동작을 제어할 수 있는 설정 값이다.
 
 **사용 시기**
@@ -140,7 +140,7 @@ export const DarkBackground = {
 - viewport.defaultViewport: 특정 뷰포트에서 Story를 실행 (모바일, 태블릿 등)
 - docs.description.story: 스토리 상단에 설명 텍스트 붙이기
 
-### decorators
+### 3. decorators
 > 컴포넌트를 감싸는 Wrapper 함수로 특정 Story 또는 전체 Story에 공통적으로 적용할 Provider, 스타일, 레이아웃 등을 설정한다.
 
 **사용 예시**
