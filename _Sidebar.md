@@ -24,6 +24,7 @@
 [🫐 Yarn Berry란 무엇일까](https://github.com/HAMAGEO/.github/wiki/Yarn-Berry란-무엇일까) <br/>
 
 **[FE]아거🐊** <br/>
+[📔 Storybook 사용하기](https://github.com/HAMAGEO/.github/wiki/Storybook-사용하기) <br/>
 
 **[BE]하마🦛** <br/>
 
