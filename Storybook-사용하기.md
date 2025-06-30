@@ -139,3 +139,27 @@ export const DarkBackground = {
 - backgrounds.default: Storybook 배경 테마를 설정하는데 미리 설정해둔 이름을 사용
 - viewport.defaultViewport: 특정 뷰포트에서 Story를 실행 (모바일, 태블릿 등)
 - docs.description.story: 스토리 상단에 설명 텍스트 붙이기
+
+### decorators
+> 컴포넌트를 감싸는 Wrapper 함수로 특정 Story 또는 전체 Story에 공통적으로 적용할 Provider, 스타일, 레이아웃 등을 설정한다.
+
+**사용 예시**
+- ThemeProvider, ReactQuery 등과 같은 Context Provider가 필요한 경우
+- 특정 layout, margin, container를 공통적으로 씌우고 싶은 경우
+- dark mode, global state 등이 필요한 Storybook 구성
+
+``` tsx
+export const ThemedButton = {
+  decorators: [
+    (Story) => (
+      <ThemeProvider theme={darkTheme}>
+        <Story />
+      </ThemeProvider>
+    ),
+  ],
+  args: { label: '다크 테마' },
+};
+```
+
+- decorators는 배열이고, 각각은 Story 컴포넌트를 감싸는 함수
+- ThemeProvider, GlobalStyle 등을 내부에 추가해 Storybook에서 앱과 동일한 컨텍스트 제공
