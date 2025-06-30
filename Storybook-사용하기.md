@@ -47,6 +47,7 @@ const meta: Meta<typeof Button> = {
   },
 };
 
+// export default에 기반 컴포넌트를 정의
 export default meta;
 
 type Story = StoryObj<typeof Button>; // 하나의 컴포넌트 상태
@@ -130,6 +131,11 @@ export const DarkBackground = {
     backgrounds: {
       default: 'dark', 
     },
+    docs: {
+      description: {
+        story: '다크모드 버튼 스타일',
+      },
+    },
   },
 };
 ```
@@ -160,6 +166,7 @@ export const ThemedButton = {
   args: { label: '다크 테마' },
 };
 ```
+> ThemedButton은 default export에 정의된 컴포넌트를 기반으로 한 하나의 Story이다.
 
 - decorators는 배열이고, 각각은 Story 컴포넌트를 감싸는 함수
 - ThemeProvider, GlobalStyle 등을 내부에 추가해 Storybook에서 앱과 동일한 컨텍스트 제공
