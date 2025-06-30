@@ -1,5 +1,11 @@
 ## 📔 Storybook은 무엇일까?
-Storybook은 디자인 시스템을 관리하고, 개발과 디자인 간 협업 및 문서화 그리고 테스트까지 도와주는 프론트엔드 UI 개발 플랫폼이다.
+`Storybook`은 UI 컴포넌트를 독립적으로 개발, 테스트, 문서화할 수 있는 도구다.
+
+> React, Vue, Svelte 등 다양한 프레임워크에서 UI 컴포넌트를 앱과 분리된 환경에서 하나씩 만들어보고 조정해보고 설명도 붙일 수 있게 하는 도구이다.
+
+### Story란?
+
+Story는 하나의 UI 컴포넌트가 특정 상태/구성으로 렌더링 되는 예시이다.
 
 ### Storybook의 목적
 1. 컴포넌트 단위 개발: 컴포넌트를 앱에 사용하기 전, 독립적으로 테스트 및 디자인 확인이 가능하다.
@@ -19,7 +25,7 @@ Storybook은 디자인 시스템을 관리하고, 개발과 디자인 간 협업
 - Description/Docs Page 자동 생성
 - MDX(Markdown+JSX)로 설명 추가
 
-## Storybook 사용 방법
+## 🔖 Storybook 사용 방법
 ### 기본 폴더 구조
 ```
 src/
@@ -56,6 +62,8 @@ export const Primary: Story = {
 };
 ```
 
+> StoryObj<T>는 Storybook 7에 도입된 타입 안전한 스토리 객체 정의 도구이다.
+
 ### addons 기능
 - @storybook/addon-docs: 문서 자동화
 - @storybook/addon-controls: props 시각적 제어
@@ -63,3 +71,44 @@ export const Primary: Story = {
 - @storybook/addon-a11y: 접근성 검사
 - @storybook/testing-react: React Testing Library 연동
 - msw-storybook-addon: API mocking 가능
+
+## 🪴 어떻게 잘 활용할 수 있을까?
+
+### play() 함수
+> @storybook/test 환경에서 사용하며, 실제 유저 동작을 자동 시뮬레이션할 수 있게 해주는 테스트 함수이다.
+
+**사용 예시**
+- 클릭, 타이핑 등 유저 동작을 테스트하고 싶을 때
+- 비주얼 테스트 자동화할 때
+- 클릭 시 상태 변화를 확인할 때
+- 버튼을 누르면 모달이 열리는지 확인할 때
+- 로그인 폼을 입력하고 제출하는 것까지의 흐름을 확인할 때
+
+```tsx
+import { userEvent, within } from '@storybook/testing-library';
+import { expect } from '@storybook/jest';
+
+export const Clickable: Story = {
+  args: { label: '클릭' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = await canvas.getByRole('button');
+    await userEvent.click(button);
+    expect(button).toHaveTextContent('클릭');
+  },
+};
+```
+
+### parameters
+
+```tsx
+export const CenteredButton: Story = {
+  args: { label: 'Centered' },
+  parameters: {
+    layout: 'centered',
+    backgrounds: {
+      default: 'dark',
+    },
+  },
+};
+```
