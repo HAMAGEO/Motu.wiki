@@ -115,3 +115,27 @@ export const ClickTest = {
 - expect(button).toHaveTextContent('다시 클릭'): 버튼 안에 '클릭'이라는 글자가 사용자가 클릭 후 '다시 클릭'으로 변경되었는지 검사
 
 ### parameters
+> Story 별로 렌더링 방식, 레이아웃, 배경, 뷰포트 등 Storybook UI 동작을 제어할 수 있는 설정 값이다.
+
+**사용 시기**
+- 특정 Story만 배경을 어둡게 하고 싶을 때
+- 레이아웃을 중앙 정렬하거나 전체 화면으로 보여주고 싶을 때
+- play() 테스트용 뷰포트를 다르게 하고 싶을 때
+
+```tsx
+export const DarkBackground = {
+  args: { label: 'Dark Mode' },
+  parameters: {
+    layout: 'centered',
+    backgrounds: {
+      default: 'dark', 
+    },
+  },
+};
+```
+
+**주요 키**
+- layout: Story의 UI 배치 방식을 설정
+- backgrounds.default: Storybook 배경 테마를 설정하는데 미리 설정해둔 이름을 사용
+- viewport.defaultViewport: 특정 뷰포트에서 Story를 실행 (모바일, 태블릿 등)
+- docs.description.story: 스토리 상단에 설명 텍스트 붙이기
