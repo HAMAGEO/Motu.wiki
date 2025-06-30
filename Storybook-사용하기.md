@@ -41,8 +41,8 @@ import { Button } from './Button';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button', // Storybook에서 보여질 경로
-  component: Button, // 대상 컴포넌트
-  args: { // 기본 prop 값
+  component: Button,          // 대상 컴포넌트
+  args: {                     // 기본 prop 값
     label: '클릭',
   },
 };
@@ -75,7 +75,7 @@ export const Primary: Story = {
 ## 🪴 어떻게 잘 활용할 수 있을까?
 
 ### play() 함수
-> @storybook/test 환경에서 사용하며, 실제 유저 동작을 자동 시뮬레이션할 수 있게 해주는 테스트 함수이다.
+> @storybook/test 환경에서 사용하며, **실제 유저 동작을 자동 시뮬레이션할 수 있게 해주는 테스트 함수**이다.
 
 **사용 예시**
 - 클릭, 타이핑 등 유저 동작을 테스트하고 싶을 때
@@ -87,28 +87,31 @@ export const Primary: Story = {
 ```tsx
 import { userEvent, within } from '@storybook/testing-library';
 import { expect } from '@storybook/jest';
+import { Button } from './Button';
 
-export const Clickable: Story = {
-  args: { label: '클릭' },
+export default {
+  component: Button,
+};
+
+export const ClickTest = {
+  args: {
+    label: '클릭',
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const button = await canvas.getByRole('button');
+    
     await userEvent.click(button);
-    expect(button).toHaveTextContent('클릭');
+    expect(button).toHaveTextContent('다시 클릭');
   },
 };
 ```
+
+> Storybook UI에서 해당 스토리를 클릭하게 되면 실행된다.
+
+- canvasElement: 스토리가 렌더된 실제 DOM 루트
+- within(canvasElement): 해당 DOM 안에서 getByRole, getByText를 쓸 수 있도록 설정
+- userEvent.click(button): within()으로 DOM 안의 button을 가져와 해당 button 클릭을 시뮬레이션
+- expect(button).toHaveTextContent('다시 클릭'): 버튼 안에 '클릭'이라는 글자가 사용자가 클릭 후 '다시 클릭'으로 변경되었는지 검사
 
 ### parameters
-
-```tsx
-export const CenteredButton: Story = {
-  args: { label: 'Centered' },
-  parameters: {
-    layout: 'centered',
-    backgrounds: {
-      default: 'dark',
-    },
-  },
-};
-```
