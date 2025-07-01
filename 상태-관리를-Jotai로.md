@@ -9,7 +9,7 @@ yarn add jotai
 
 ### 단일 상태 사용
 
-```
+``` ts
 import { atom } from 'jotai';
 
 export const countAtom = atom(0);
