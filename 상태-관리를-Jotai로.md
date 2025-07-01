@@ -33,6 +33,10 @@ export function Counter() {
 
 > useAtom(atom)만으로 읽고 쓰기가 가능하다.
 
+- `useAtom`: read/write
+- `useSetAtom`: write
+- `useAtomValue`: read
+
 ### 파생 상태
 ``` ts
 export const doubleAtom = atom((get) => get(countAtom)*2);
@@ -216,6 +220,72 @@ const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
 - 상태 범위를 Scope Provider를 사용해서 묶는다.
 - jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
 - atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
+
+1️⃣ *Atom, *Selector, *Action으로 역할 구분하기
+
+**문제**
+``` ts
+export const userAtom = atom({ id: '', role: '', name: '' });
+export const tokenAtom = atom('');
+
+// loginAtom은 tokenAtom, userAtom 2가지를 변경
+export const loginAtom = atom(null, async (get, set, loginInfo) => {
+  const token = await loginApi(loginInfo);
+  set(tokenAtom, token);
+
+  const user = await fetchUser(token);
+  set(userAtom, user);
+});
+
+// 파생 상태인 isAdminAtom은 user, token 둘 다 참조
+export const isAdminAtom = atom((get) => {
+  const user = get(userAtom);
+  const token = get(tokenAtom);
+  return token && user.role === 'admin';
+});
+```
+
+- 상태, 액션, 파생 상태가 전부 같은 파일에 있다.
+- 어떤게 원시 상태인지 어떤게 계산된 값인지 구분이 모호하다.
+- loginAtom은 tokenAtom, userAtom 둘 다 수정한다.
+- isAdminAtom은 userAtom, tokenAtom에 모두 의존하여, 의존 관계 파악이 어렵다.
+- loginAtom이 어디까지 상태를 바꾸는지 알기 힘들어 테스트도 어렵다.
+
+**개선**
+> atom, selector, action으로 역할을 분리한다.
+
+`user.atoms.ts`: 상태 정의
+```ts
+import { atom } from 'jotai';
+
+export const tokenAtom = atom('');
+export const userAtom = atom({ id: '', name: '', role: '' });
+```
+
+`user.selectors.ts`: 파생 상태
+```ts
+import { atom } from 'jotai';
+import { tokenAtom, userAtom } from './user.atoms';
+
+export const isAdminAtom = atom((get) => {
+  return !!get(tokenAtom) && get(userAtom).role === 'admin';
+});
+```
+
+`user.actions.ts`: 액션
+``` ts
+import { atom } from 'jotai';
+import { tokenAtom, userAtom } from './user.atoms';
+
+export const loginAtom = atom(null, async (get, set, loginInfo) => {
+  const token = await loginApi(loginInfo);
+  set(tokenAtom, token);
+
+  const user = await fetchUser(token);
+  set(userAtom, user);
+});
+```
+
 
 **Recoil은 의존성 문제가 없을까?**
 > Recoil도 의존성 문제가 존재하지만 조금 더 추적에 유리하다.
