@@ -143,7 +143,7 @@ import { createScope } from 'jotai';
 
 export const formScope = createScope();
 ```
-``` tsx
+```tsx
 import { Provider } from 'jotai';
 import { formScope } from './scopes';
 
@@ -194,3 +194,27 @@ export const useUser = () => {
   return { user, login };
 };
 ```
+> 커스텀 훅을 통해 store처럼 보이도록 만들어 관리할 수 있다.
+
+### 2. atom 간 의존성이 많아질수록 흐름 추적이 어렵다.
+> Jotai는 상태 변화가 명령형(set)과 선언형(atom)의 조합으로 사용되어 한 상태 변경이 어디까지 영향을 주는지 흐름이 눈에 잘 안 보이는 경우가 많다.
+
+``` ts
+const tokenAtom = atom('');
+const userAtom = atom(async (get) => {
+  const token = get(tokenAtom);
+  return await fetchUser(token);
+});
+const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
+```
+- tokenAtom을 set하면 userAtom도 재계산되고 isAdminAtom도 변경된다.
+- 그러나 어디서 tokenAtom을 set하는지는 여러 곳에 흩어져 있을 수 있다.
+
+**어떻게 의존성 문제를 해결할 수 있을까?**
+- *Atom, *Selector, *Action 등으로 역할을 명확히 구분한다.
+- useUser()과 같은 커스텀 훅으로 상태 조작을 커스텀 훅으로 묶는다.
+- 상태 범위를 Scope Provider를 사용해서 묶는다.
+- jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
+- atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
+
+
