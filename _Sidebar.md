@@ -25,6 +25,7 @@
 
 **[FE]아거🐊** <br/>
 [📔 Storybook 사용하기](https://github.com/HAMAGEO/.github/wiki/Storybook-사용하기) <br/>
+[👻 상태 관리를 Jotai로](https://github.com/HAMAGEO/.github/wiki/상태-관리를-Jotai로) <br/>
 
 **[BE]하마🦛** <br/>
 
