@@ -138,7 +138,7 @@ const loginAtom = atom(null, (get, set, user) => set(userAtom, user));
 
 **어떻게 store처럼 관리할 수 있을까?**
 
-1️⃣ 폴더별 구조화
+1️⃣ **폴더별 구조화**
 ``` 
 atoms/
   user/
@@ -147,7 +147,7 @@ atoms/
     selectors.ts // 파생 atom 모음
 ```
 
-2️⃣ 스코프 컨테이너 도입
+2️⃣ **스코프 컨테이너 도입**
 
 Provider scope를 사용하면 서브트리마다 독립된 상태 컨테이너를 구성할 수 있다.
 ``` ts
@@ -209,7 +209,7 @@ function App() {
 
 > 위 코드에서도 Form 컴포넌트는 2가지이지만, 두 컴포넌트는 상태를 공유하지 않고 독립된 상태 공간을 갖게 된다.
 
-3️⃣ 커스텀 훅으로 인터페이스 제공
+3️⃣ **커스텀 훅으로 인터페이스 제공**
 ```ts
 export const useUser = () => {
   const [user, setUser] = useAtom(userAtom);
@@ -240,7 +240,7 @@ const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
 - jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
 - atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
 
-1️⃣ *Atom, *Selector, *Action으로 역할 구분하기
+1️⃣ ***Atom, *Selector, *Action으로 역할 구분하기**
 
 **문제**
 ``` ts
