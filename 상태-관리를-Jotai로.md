@@ -93,6 +93,7 @@ function userInfo() {
 
 ### 1. store 단위 관리가 어렵다.
 > Jotai는 상태를 조각 단위로 정의하기 때문에 기능별로 묶거나 모듈화, 스토어 관리 단위가 느슨하다.
+
 **zustand**
 ``` ts
 const useUserStore = create((set) => ({
@@ -114,7 +115,7 @@ const loginAtom = atom(null, (get, set, user) => set(userAtom, user));
 
 **어떻게 store처럼 관리할 수 있을까?**
 
-1. 폴더별 구조화
+1️⃣ 폴더별 구조화
 ``` 
 atoms/
   user/
@@ -123,11 +124,69 @@ atoms/
     selectors.ts // 파생 atom 모음
 ```
 
-2. 스코프 컨테이너 도입
+2️⃣ 스코프 컨테이너 도입
 
 Provider scope를 사용하면 서브트리마다 독립된 상태 컨테이너를 구성할 수 있다.
+``` ts
+const countAtom = atom(0);
+```
+- 기본적으로 다음과 같이 atom을 정의하면 글로벌 상태이다.
+- 그러나 컴포넌트 트리마다 고립된 상태가 필요할 수 있다.
 
-3. 커스텀 훅으로 인터페이스 제공
+예를 들어 같은 컴포넌트를 여러 곳에서 사용하고, 해당 컴포넌트마다 독립된 상태가 필요한 경우가 있다.
+
+- 기본 Jotai에서는 글로벌 상태로 컴포넌트들이 상태를 공유하게 된다.
+- 이 문제를 해결하기 위해 스코프 분리가 필요하다.
+
+``` ts
+import { createScope } from 'jotai';
+
+export const formScope = createScope();
+```
+``` tsx
+import { Provider } from 'jotai';
+import { formScope } from './scopes';
+
+<Provider scope={formScope}>
+  <Form/>
+</Provider>
+```
+
+``` ts
+import { atom } from 'jotai';
+import { formScope } from './scopes';
+
+export const countAtom = atom(0, { scope: formScope });
+```
+
+> formScope를 사용하는 컴포넌트는 Provider로 감싸주게 되고, formScope에서 사용하게 될 상태는 어떤 scope에 속하는지 명시해준다.
+
+Context API처럼 Provider로 상태를 분리하지만, atom을 통해 더 작은 단위로 상태를 나누고, 어떤 Provider에 상태가 속할지를 scope로 지정해서 상태를 모듈화한다.
+
+Provider로 scope를 지정해 컴포넌트를 감싸주고, 사용할 상태에 scope를 지정해주게 되면 각 컴포넌트는 독립된 상태 컨테이너 공간을 제공 받게 된다. 
+
+``` tsx
+import { Provider } from 'jotai';
+import { formScope } from './scope';
+import { Form } from './components/Form';
+
+function App() {
+  return (
+    <>
+      <Provider scope={formScope}>
+        <Form /> 
+      </Provider>
+      <Provider scope={formScope}>
+        <Form /> 
+      </Provider>
+    </>
+  );
+}
+```
+
+> 위 코드에서도 Form 컴포넌트는 2가지이지만, 두 컴포넌트는 상태를 공유하지 않고 독립된 상태 공간을 갖게 된다.
+
+3️⃣ 커스텀 훅으로 인터페이스 제공
 ```ts
 export const useUser = () => {
   const [user, setUser] = useAtom(userAtom);
