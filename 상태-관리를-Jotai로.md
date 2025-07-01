@@ -217,4 +217,18 @@ const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
 - jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
 - atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
 
+**Recoil은 의존성 문제가 없을까?**
+> Recoil도 의존성 문제가 존재하지만 조금 더 추적에 유리하다.
 
+```ts
+const userAtom = atom(...);
+const isAdminSelector = selector({
+  get: ({ get }) => get(userAtom).role === 'admin'
+});
+
+const snapshot = useRecoilSnapshot();
+const user = snapshot.getLoadable(userAtom);
+```
+- Recoil의 snapshot 기능을 통해 해당 시점의 상태 그래프를 추적할 수 있다.
+
+> selector 안에서 여러 atom을 참조하면 의존성이 늘어나고, writeable selector로 여러 상태를 조작하면 Jotai처럼 흐름이 복잡해질 수 있다.
