@@ -37,6 +37,7 @@ export function Counter() {
 - `useSetAtom`: write
 - `useAtomValue`: read
 
+
 ### 파생 상태
 ``` ts
 export const doubleAtom = atom((get) => get(countAtom)*2);
