@@ -38,6 +38,24 @@ export function Counter() {
 - `useAtomValue`: read
 
 
+**atom 내부에는 set 함수를 정의해야할까?**
+
+`atom 정의 방식`
+- 기본 값만 있는 경우: atom(defaultValue)
+- 읽기 전용: atom(get => ...)
+- 읽기+쓰기: atom(get => ..., (get, set, value) => ...)
+
+
+1. 읽기 전용인 경우에는 `useAtom` 훅이 아닌 `useAtomValue`만 사용 가능하다.
+    - 읽기 전용은 읽기 기능만 지원하기 때문에 상태를 변경하는 set 함수가 없다.
+    - useAtomValue로 상태 값을 읽어오는 것만 가능하다.
+2. 기본 값만 있는 경우에는 `useAtom` 훅을 사용할 수 있다.
+    - atom 내부에 상태 값만 넣어두고 set 함수가 없지만 Jotai 내부에서는 기본 setter를 자동으로 제공한다. 
+    - set을 지정하지 않으면 Jotai가 내부적으로 default set인 (get, set, newValue) => set(exampleAtom, newValue)을 자동으로 만들어준다.
+3. 읽기+쓰기로 정의하면 `useAtom` 훅을 사용할 수 있고 이때 set 함수는 커스텀 set 함수이다.
+    - atom 내부에 상태 변경 함수를 커스텀해서 작성했다면 useAtom 훅을 사용할 때 set 함수는 커스텀한 set 함수를 사용하게 된다.
+
+
 ### 파생 상태
 ``` ts
 export const doubleAtom = atom((get) => get(countAtom)*2);
