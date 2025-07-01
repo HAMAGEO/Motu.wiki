@@ -240,7 +240,7 @@ const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
 - jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
 - atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
 
-1️⃣ ***Atom, *Selector, *Action으로 역할 구분하기**
+**1️⃣ *Atom, *Selector, *Action으로 역할 구분하기**
 
 **문제**
 ``` ts
