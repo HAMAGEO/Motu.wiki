@@ -100,4 +100,4 @@ export function App() {
 ```
 
 
-## 👀 react-dom-router와 무엇이 다를까?
+## 👀 react-router-dom과 무엇이 다를까?
