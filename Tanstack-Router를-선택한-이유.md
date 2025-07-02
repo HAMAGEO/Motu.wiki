@@ -36,7 +36,67 @@ src/
 ```
 
 **기본 루트 구성**
+
+`root.tsx`
 ``` tsx
+import { createRootRoute } from '@tanstack/react-router'
+
+export const rootRoute = createRootRoute({
+  component: () => <div><Outlet /></div>,
+})
 ```
+
+**페이지 라우트 구성**
+
+`index.tsx`
+``` tsx
+import { createRoute } from '@tanstack/react-router'
+import { rootRoute } from './root'
+
+export const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: () => <h1>홈</h1>,
+})
+```
+`post.tsx`
+``` tsx
+import { createRoute } from '@tanstack/react-router'
+import { rootRoute } from './root'
+import { z } from 'zod'
+
+export const postRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'post/$postId',
+  component: () => {
+    const { postId } = useParams({ from: postRoute.id }) 
+    return <div>Post ID: {postId}</div>
+  },
+  validateSearch: z.object({
+    sortBy: z.enum(['asc', 'desc']).optional()
+  }),
+})
+```
+
+**라우터 생성 및 등록**
+`App.tsx`
+``` tsx
+import { createRouter, RouterProvider } from '@tanstack/react-router'
+import { rootRoute } from './routes/root'
+import { indexRoute } from './routes/index'
+import { postRoute } from './routes/post'
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  postRoute,
+])
+
+const router = createRouter({ routeTree })
+
+export function App() {
+  return <RouterProvider router={router} />
+}
+```
+
 
 ## 👀 react-dom-router와 무엇이 다를까?
