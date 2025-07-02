@@ -142,7 +142,7 @@ const loginAtom = atom(null, (get, set, user) => set(userAtom, user));
 ``` 
 atoms/
   user/
-    state.ts     // atom 모음
+    atoms.ts     // atom 모음
     actions.ts   // 쓰기용 atom 모음
     selectors.ts // 파생 atom 모음
 ```
@@ -328,3 +328,37 @@ export const loginAtom = atom(null, async (get, set, loginInfo) => {
 - `Jotai`: atom 단위로 쪼개어 상태 관리
 - `Recoil`: Flux에 가까운 명확한 상태 흐름 구조
 - `Zustand`: store 단위로 상태와 액션을 함게 관리
+
+### Recoil
+> Recoil은 Flux 기반의 명시적 상태 흐름을 가지는 라이브러리다.
+- 상태와 파생 상태가 명확히 분리된다.
+- 상태 간 의존성이 명확하다.
+
+**Jotai와 어떻게 다를까?**
+- Recoil은 Flux 기반 상태 흐름을 가진다.
+  - 컴포넌트는 atom을 읽고 setRecoilState로만 상태를 변경한다. 
+  - Jotai는 Flux 기반이 아닌 React Hooks 기반 철학을 따르며, useAtom으로 읽고 쓰기가 다 가능하다.
+- Recoil에서는 상태 간 관계를 selector가 명시적으로 보여준다.
+  - selector를 정의하면 해당 selector가 어떤 상태를 사용하는지 알 수 있다.
+  - Recoil Devtool에서도 의존성 트리가 시각적으로 보인다.
+  - Jotai는 selector를 흉내낼 수 있으나 상태인지, 파생 상태인지 명확하게 드러나지는 않는다.
+
+> `Recoil`은 atom, selector가 존재한다. selector는 특정 atom을 변경시키지만 selector 자체는 상태를 가지지 않고 set이 있다면 변경하는 역할만 한다. 따라서 상태 저장소는 항상 atom에만 존재한다. selector는 값을 계산하거나 atom을 업데이트하는 것이지 자신의 상태를 바꾸는 개념이 아니다.
+>
+> 반면 `Jotai`는 atom() 하나로 상태, 파생 상태, 상태 변경 액션을 다 넣을 수 있다. 그렇기 때문에 상태를 소유한 소유자와 상태 변강자가 동일한 단위에 존재하게 된다. 상태와 변경이 분리되어 있지 않다. 분리하기 위해서는 읽기 전용으로 만들어 export하고 상태 변경은 action을 통해서만 가능하도록 설계할 수 있다.
+
+```
+atoms.ts      →  countAtom (읽기 전용)
+selectors.ts  →  derivedCountAtom (파생 상태)
+actions.ts    →  setCountAtom, incrementAtom (변경만 담당)
+```
+
+> 이렇게 설계하게 되면 Flux 패턴으로 사용할 수 있다. 상태는 항상 action에서 바꾸고 개발자가 실수로 상태를 바꾸는 것도 막을 수 있다.
+
+### Zustand
+> Zustand는 store 기반 상태 관리 라이브러리다.
+- 상태와 변경 로직인 액션이 한 곳에 있다.
+- 컴포넌트에서 store 내부의 특정 상태만 구독해서 불필요한 리렌더링을 막을 수 있다.
+- store 내부의 상태 변경 함수를 호출해 상태 변경을 하기 때문에 상태 변경을 코드에서 바로 추적할 수 있다.
+
+**Jotai와 어떻게 다를까?**
