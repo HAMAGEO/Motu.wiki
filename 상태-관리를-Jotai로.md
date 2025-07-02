@@ -305,19 +305,21 @@ export const loginAtom = atom(null, async (get, set, loginInfo) => {
 });
 ```
 
+> atom, selector, action으로 분리하게 되면 상태 변경은 action에서만 발생한다. 특정 상태가 언제/어디서 바뀌는지 action을 보면 된다.
 
-**Recoil은 의존성 문제가 없을까?**
-> Recoil도 의존성 문제가 존재하지만 조금 더 추적에 유리하다.
+**Jotai의 selector**
+> Jotai는 공식적으로 selector라는 용어가 없다.
+- atom(get => ...) 구조로 표현되고 읽기만 가능하다.
+- Recoil에서는 selector가 공식적으로 있고 읽기, 쓰기가 가능하다.
+- Jotai는 파생 상태를 사용할 때 atom(get => ...)으로 사용하지만, setter를 갖는 selector를 만드려면 atom(get, set)을 사용하면 된다.
 
-```ts
-const userAtom = atom(...);
-const isAdminSelector = selector({
-  get: ({ get }) => get(userAtom).role === 'admin'
-});
+> **selector를 읽기/쓰기 둘다 가능하게 하면 atom, selector, action으로 나누는 의미가 있을까?**
+>
+> atom, selector, action으로 나누어 action에서만 상태 변경이 일어나기에 흐름 추적을 쉽게 만들도록 설계한다. 그러나 파생 상태를 읽기만 아닌 쓰기도 가능하게 atom(get, set) 형태로 정의하게 되면 selector 부분에서도 상태 변경이 일어난다. Jotai에서 selector는 읽기 가능으로만 정의하도록 설계할 생각이다. 그 이유는 아래와 같다.
+>
+> 1. 쓰기 가능한 selector를 만들게 되면 추론하기 어렵다. 파생 값이 원본 atom을 변경하면 혼란스러워진다.
+> 2. 상태 변경 위치가 분산되면 추적이 어려워진다. 특정 atom이 어디서 변경되는지 추적하기 위해 여러 파일을 확인해야한다.
+ 
 
-const snapshot = useRecoilSnapshot();
-const user = snapshot.getLoadable(userAtom);
-```
-- Recoil의 snapshot 기능을 통해 해당 시점의 상태 그래프를 추적할 수 있다.
 
-> selector 안에서 여러 atom을 참조하면 의존성이 늘어나고, writeable selector로 여러 상태를 조작하면 Jotai처럼 흐름이 복잡해질 수 있다.
+
