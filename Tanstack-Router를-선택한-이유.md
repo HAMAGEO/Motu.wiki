@@ -1,6 +1,9 @@
 ## 🏘️ Tanstack Router는 무엇일까?
 > `Tanstack Router`는 라우팅 라이브러리로, 타입스크립트 기반, 데이터 중심, Tanstack Query에 친화적이다.
 
+### ✨ Tanstack Router를 도입하기로 결정한 이유
+이전 프로젝트에서 React Router를 썼었고 Tanstack Router의 존재만 알고 있었다. 이전 프로젝트에서 제대로 구현하지 못한 로직이 쿼리 파라미터의 유효성을 검증하는 로직이었다. 생각해야할 케이스가 많았고, 쿼리 파라미터 로직을 검증하는 것보다 다른 곳에 신경을 더 많이 쓰게 되었다. 그러나 Tanstack Router는 zod와 함께 사용하며 쿼리 파라미터의 유효성을 검증하기 편리하다. 또한 데이터 prefetch가 가능하고 Tanstack Query를 사용하기에 결합해서 사용하기 쉬울거 같아 선택했다.
+
 **왜 등장했을까?**
 
 기존에는 `react-router-dom`을 라우팅 라이브러리로 가장 많이 사용하고 있었다. react-router-dom의 한계를 보완하기 위해 등장했다.
@@ -112,7 +115,7 @@ export function App() {
 
 ## 👀 react-router-dom과 무엇이 다를까?
 
-### 1. 라우트 선언 방식의 차이
+### 1. 라우트 선언 방식 
 
 **React Router**
 ``` ts
