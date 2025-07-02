@@ -352,8 +352,7 @@ atoms.ts      →  countAtom (읽기 전용)
 selectors.ts  →  derivedCountAtom (파생 상태)
 actions.ts    →  setCountAtom, incrementAtom (변경만 담당)
 ```
-
-> 이렇게 설계하게 되면 Flux 패턴으로 사용할 수 있다. 상태는 항상 action에서 바꾸고 개발자가 실수로 상태를 바꾸는 것도 막을 수 있다.
+이렇게 설계하게 되면 Flux 패턴으로 사용할 수 있다. 상태는 항상 action에서 바꾸고 개발자가 실수로 상태를 바꾸는 것도 막을 수 있다.
 
 ### Zustand
 > Zustand는 store 기반 상태 관리 라이브러리다.
