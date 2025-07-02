@@ -324,4 +324,3 @@ export const loginAtom = atom(null, async (get, set, loginInfo) => {
 >
 > 파생 상태를 수정 가능한 구조로 설계하는 것은 Recoil이 더 간단하지만, 그만큼 상태 흐름이 복잡해질 위험이 존재하게 된다.
 
-2️⃣ ****
