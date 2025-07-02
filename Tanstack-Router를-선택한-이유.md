@@ -35,6 +35,8 @@ src/
   main.tsx
 ```
 
+> 디렉토리 구조의 일반적인 구조는 `routes` 폴더에 root, index를 정의하고 라우트 별로 폴더를 나누는 방식을 통해 파일을 정리할 수 있다. 예를 들어 post 라우트가 있다면 post 폴더를 만들어서 post 경로의 파일과 post 하위 경로 파일을 보관할 수 있다. 컴포넌트가 아닌 라우트 단위로 분리하는 것이다.
+
 **기본 루트 구성**
 
 `root.tsx`
@@ -59,6 +61,8 @@ export const indexRoute = createRoute({
   component: () => <h1>홈</h1>,
 })
 ```
+> indexRoute는 루트 경로에 해당하는 라우트이다.
+
 `post.tsx`
 ``` tsx
 import { createRoute } from '@tanstack/react-router'
@@ -99,5 +103,11 @@ export function App() {
 }
 ```
 
+- Tanstack Router는 트리 구조로 라우트를 구성한다.
+- routeRoute는 항상 최상위이고 모든 라우트는 명시적으로 부모를 가진다.
+- 각 route에서 `getParentRoute()`를 통해 어느 부모 밑에 속하는지 명시해줘야 한다.
+  - `getParentRoute()`를 통해 중첩 라우팅 구조를 명확히 나타낸다.
+  - 라우트 간 계층적 context 전달, layout 구조가 가능하다.
+  - 타입 추론이 부모로부터 전달되므로 컴파일 타임 타입 안전성을 높인다.
 
 ## 👀 react-router-dom과 무엇이 다를까?
