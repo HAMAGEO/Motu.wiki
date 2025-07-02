@@ -117,6 +117,18 @@ export function App() {
   - 라우트 간 계층적 context 전달, layout 구조가 가능하다.
   - 타입 추론이 부모로부터 전달되므로 컴파일 타임 타입 안전성을 높인다.
 
+## 📁 Tanstack Router 구성하는 방식
+
+### 1. Flat: 단일 파일 방식
+```
+src/
+└── routes/
+    ├── homeRoute.ts
+    ├── postRoute.ts
+    ├── postDetailRoute.ts
+    └── userRoute.ts
+```
+
 ## 👀 react-router-dom과 무엇이 다를까?
 
 ### 1. 라우트 선언 방식 
