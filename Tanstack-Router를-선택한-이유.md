@@ -7,7 +7,7 @@
 
 `react-router-dom`의 한계
 - useParams()를 사용하게 되면 string | undefined로 타입 추론하는 문제가 있다.
-- 쿼리 스트링을 검증하는 것이 어렵다. 파라미터에 대해 문자열로 수동 처리를 정밀하게 해야한다.
+- 쿼리스트링을 검증하는 것이 어렵다. 파라미터에 대해 문자열로 수동 처리를 정밀하게 해야한다.
 - Tanstack Query에서 사용할 수 있는 prefetch, fetchQuery, 캐시 등과 통합이 되지 않는다.
 - <Route> 기반이라 조건부 조합이나 테스트, 분리 등이 어렵다.
 - Suspense를 이용해서 지연 로딩을 구현할 수 있으나, fetch는 직접 처리해야한다.
@@ -111,3 +111,44 @@ export function App() {
   - 타입 추론이 부모로부터 전달되므로 컴파일 타임 타입 안전성을 높인다.
 
 ## 👀 react-router-dom과 무엇이 다를까?
+
+### 1. 라우트 선언 방식의 차이
+
+**React Router**
+``` ts
+<Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/post/:id" element={<Post />} />
+</Routes>
+```
+> JSX 기반으로 직관적이다. 그러나 조건 분기, 배열 조립, 재사용이 어렵다.
+
+**Tanstack Router**
+``` ts
+const postRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'post/$postId',
+  component: PostPage,
+})
+```
+> JS 객체 기반으로 조건부 조립, 플러그인 삽입, 트리 구성이 유리하다. 구조적이고 확장 가능하다.
+
+### 2. 타입 안전성
+**React Router**
+```tsx
+const { id } = useParams();
+```
+> useParams()를 사용하면 id를 string | undefined로 추론한다. 오타나 실수가 있어도 컴파일 타임에 잡히지 않는다.
+
+**Tanstack Router**
+```tsx
+const { postId } = useParams({ from: postRoute.id }); 
+```
+> postRoute에서 정의한 $postId가 정확히 연결되어 타입 추론을 자동으로 해준다.
+
+### 3. 쿼리스트링 검증
+
+**React Router**
+
+
+**Tanstack Router**
