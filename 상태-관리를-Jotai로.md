@@ -136,7 +136,7 @@ const loginAtom = atom(null, (get, set, user) => set(userAtom, user));
 
 > Jotai에서는 상태, 파생 상태, 액션이 흩어져있고 하나의 스토어처럼 보이지 않는다.
 
-**어떻게 store처럼 관리할 수 있을까?**
+### 어떻게 store처럼 관리할 수 있을까?
 
 1️⃣ **폴더별 구조화**
 ``` 
@@ -233,14 +233,13 @@ const isAdminAtom = atom((get) => get(userAtom).role === 'admin');
 - tokenAtom을 set하면 userAtom도 재계산되고 isAdminAtom도 변경된다.
 - 그러나 어디서 tokenAtom을 set하는지는 여러 곳에 흩어져 있을 수 있다.
 
-**어떻게 의존성 문제를 해결할 수 있을까?**
+### 어떻게 의존성 문제를 해결할 수 있을까?
 - *Atom, *Selector, *Action 등으로 역할을 명확히 구분한다.
-- useUser()과 같은 커스텀 훅으로 상태 조작을 커스텀 훅으로 묶는다.
 - 상태 범위를 Scope Provider를 사용해서 묶는다.
 - jotai-devtools와 같은 비공식 플러그인을 사용해 DevTool을 도입한다.
 - atom 조합을 단위 테스트로 검증하여 추적력을 확보한다.
 
-1️⃣ **`*Atom`, `*Selector`, `*Action`으로 역할 구분하기**
+**`*Atom`, `*Selector`, `*Action`으로 역할 구분하기**
 
 **문제**
 ``` ts
@@ -325,3 +324,4 @@ export const loginAtom = atom(null, async (get, set, loginInfo) => {
 >
 > 파생 상태를 수정 가능한 구조로 설계하는 것은 Recoil이 더 간단하지만, 그만큼 상태 흐름이 복잡해질 위험이 존재하게 된다.
 
+2️⃣ ****
