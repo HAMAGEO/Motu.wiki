@@ -325,3 +325,6 @@ export const loginAtom = atom(null, async (get, set, loginInfo) => {
 > 파생 상태를 수정 가능한 구조로 설계하는 것은 Recoil이 더 간단하지만, 그만큼 상태 흐름이 복잡해질 위험이 존재하게 된다.
 
 ## 🔍 Jotai vs Recoil vs Zustand
+- `Jotai`: atom 단위로 쪼개어 상태 관리
+- `Recoil`: Flux에 가까운 명확한 상태 흐름 구조
+- `Zustand`: store 단위로 상태와 액션을 함게 관리
