@@ -3,10 +3,10 @@
 
 ### ✨ Tanstack Router를 도입하기로 결정한 이유
 > 이전 프로젝트에서 React Router를 썼었고 Tanstack Router의 존재만 알고 있었다.
-- 이전 프로젝트에서 제대로 구현하지 못한 로직이 쿼리 파라미터의 유효성을 검증하는 로직이었다.
-  - 생각해야 할 케이스가 많았고, 쿼리 파라미터 로직을 검증하는 로직을 작성하려하니 고려해야하는 케이스도 많고 코드가 간결하지 않은 느낌이었다.
-  - Tanstack Router는 zod와 함께 사용하며 쿼리 파라미터의 유효성을 검증하기 편리하다. 
-- 데이터 prefetch가 가능하고 Tanstack Query를 사용하기에 결합해서 사용하기 쉬울거 같아 선택했다.
+- 이전 프로젝트에서 제대로 구현하지 못한 로직이 쿼리스트링의 유효성을 검증하는 로직이었다.
+  - 생각해야 할 케이스가 많았고, 쿼리스트링을 검증하는 로직을 작성하려하니 고려해야하는 케이스도 많고 코드가 간결하지 않은 느낌이었다.
+  - Tanstack Router는 zod와 함께 사용하며 쿼리스트링의 유효성을 검증하기 편리하다. 
+- 데이터 prefetch가 가능하고 Tanstack Query를 사용하기에 결합해서 사용하기 쉽다.
 
 **왜 등장했을까?**
 
@@ -219,10 +219,16 @@ const routeTree = rootRoute.addChildren([
 ### 6. 조건부 라우트 조립
 **React Router**
 ```tsx
-
+{isAdmin && <Route path="/admin" element={<Admin />} />}
 ```
+JSX에서 라우트 트리 조건 분기 시 복잡하고 직관적이지 않다.
 
 **Tanstack Router**
 ```ts
-`
-``
+const routes = rootRoute.addChildren([
+  homeRoute,
+  ...(isAdmin ? [adminRoute] : [])
+])
+```
+
+JS 배열로 라우트 조건 조립이 자연스럽고 깔끔하다.
