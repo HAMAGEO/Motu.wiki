@@ -121,7 +121,7 @@ export function App() {
   <Route path="/post/:id" element={<Post />} />
 </Routes>
 ```
-> JSX 기반으로 직관적이다. 그러나 조건 분기, 배열 조립, 재사용이 어렵다.
+JSX 기반으로 직관적이다. 그러나 조건 분기, 배열 조립, 재사용이 어렵다.
 
 **Tanstack Router**
 ``` ts
@@ -131,24 +131,91 @@ const postRoute = createRoute({
   component: PostPage,
 })
 ```
-> JS 객체 기반으로 조건부 조립, 플러그인 삽입, 트리 구성이 유리하다. 구조적이고 확장 가능하다.
+JS 객체 기반으로 조건부 조립, 플러그인 삽입, 트리 구성이 유리하다. 구조적이고 확장 가능하다.
 
 ### 2. 타입 안전성
 **React Router**
 ```tsx
 const { id } = useParams();
 ```
-> useParams()를 사용하면 id를 string | undefined로 추론한다. 오타나 실수가 있어도 컴파일 타임에 잡히지 않는다.
+useParams()를 사용하면 id를 string | undefined로 추론한다. 오타나 실수가 있어도 컴파일 타임에 잡히지 않는다.
 
 **Tanstack Router**
 ```tsx
 const { postId } = useParams({ from: postRoute.id }); 
 ```
-> postRoute에서 정의한 $postId가 정확히 연결되어 타입 추론을 자동으로 해준다.
+postRoute에서 정의한 $postId가 정확히 연결되어 타입 추론을 자동으로 해준다.
 
 ### 3. 쿼리스트링 검증
 
 **React Router**
+```ts
+const searchParams = new URLSearchParams(location.search);
+const page = parseInt(searchParams.get('page') ?? '1');
+```
 
+문자열 파싱을 수동으로 하고, 타입 검증이나 기본값 처리를 모두 개발자가 직접해야한다.
 
 **Tanstack Router**
+``` ts
+validateSearch: z.object({
+  page: z.coerce.number().min(1).default(1),
+  sort: z.enum(['asc', 'desc']).optional(),
+})
+
+const { page, sort } = useSearch({ from: someRoute.id });
+```
+
+zod 기반으로 타입 추론과 유효성 검증 그리고 기본값 처리까지 한 줄에 가능하다. 타입스크립트도 자동 추론된다.
+
+### 4. 데이터 prefetch + Suspense + Tanstack Query
+**React Router**
+- lazy()와 Suspense는 코드 분할에만 사용된다.
+- 데이터는 직접 useEffect(fetch) 방식으로 처리해야 한다.
+- prefetch도 수동으로 작성해야한다.
+
+**Tanstack Router**
+``` ts
+loader: ({ params }) =>
+  queryClient.fetchQuery({
+    queryKey: ['post', params.postId],
+    queryFn: () => fetchPost(params.postId),
+  })
+```
+- 페이지 컴포넌트 진입 전에 데이터를 자동으로 fetch하고 캐시한다.
+- router.prefetch() 또는 <Link preload="intent">로 prefetch 가능하다.
+
+### 5. 중첩 라우트 구조
+**React Router**
+```tsx
+<Route path="/post" element={<Outlet />}>
+  <Route path=":id" element={<Detail />} />
+</Route>
+```
+
+JSX 중첩으로 표현할 수 있지만 코드 구조가 분산된다.
+
+**Tanstack Router**
+``` ts
+const postRoute = rootRoute.createRoute({...});
+const postDetailRoute = postRoute.createRoute({...});
+
+const routeTree = rootRoute.addChildren([
+  postRoute.addChildren([
+    postDetailRoute,
+  ])
+]);
+```
+- 명시적으로 중첩 구조를 addChildren()으로 구성한다.
+- 트리 구조가 명확하게 보이고 유지보수가 쉽다.
+
+### 6. 조건부 라우트 조립
+**React Router**
+```tsx
+
+```
+
+**Tanstack Router**
+```ts
+`
+``
