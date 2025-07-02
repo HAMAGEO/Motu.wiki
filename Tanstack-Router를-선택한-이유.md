@@ -79,6 +79,7 @@ export const postRoute = createRoute({
 ```
 
 **라우터 생성 및 등록**
+
 `App.tsx`
 ``` tsx
 import { createRouter, RouterProvider } from '@tanstack/react-router'
