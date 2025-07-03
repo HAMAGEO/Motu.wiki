@@ -70,3 +70,20 @@ const Button = styled.button<{ primary?: boolean }>`
 ```
 - props에 따라 CSS가 동적으로 결정된다.
 - 조건부 스타일링, 테마 연동, 상태 기반 표현이 가능하다.
+
+## 🧤 Emotion 성능 최적화하기 
+
+### Emotion의 동작 흐름
+1. styled()나 css()를 호출한다.
+2. 스타일을 JS 객체 또는 문자열로 해석한다.
+3. 해시 기반 className을 생성한다. (ex. css-abc123)
+4. `<style>` 태그를 동적으로 삽입한다.
+5. DOM에 className을 적용해서 스타일을 적용한다.
+
+> 이때 동일한 스타일은 캐시되어 중복 삽입을 방지한다.
+
+**Emotion은 런타임에서 스타일을 처리한다.**
+
+> **런타임에서 스타일을 처리한다는 것은?**
+>
+>
