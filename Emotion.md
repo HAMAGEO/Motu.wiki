@@ -109,5 +109,8 @@ const Button = styled.button<{ primary?: boolean }>`
 
 **동작 흐름**
 
-Babel 플러그인 실행 → 스타일 템플릿 리터럴 내부 분석 → props, 함수 호출 등 정적으로 평가 불가능한 부분은 런타임에 남김 → 나머지는 className + CSS로 변환하여 미리 추출
+1. Babel 플러그인 실행 
+2. 스타일 템플릿 리터럴 내부 분석
+3. props, 함수 호출 등 정적으로 평가 불가능한 부분은 런타임에 남김
+4. 나머지는 className + CSS로 변환하여 미리 추출
 
