@@ -60,3 +60,13 @@ export function Button({ children }) {
   return <Button.Wrapper>{children}</Button.Wrapper>
 }
 ```
+
+### 2. 동적 스타일링
+
+``` tsx
+const Button = styled.button<{ primary?: boolean }>`
+  background-color: ${(props) => (props.primary ? 'blue' : 'gray')};
+`
+```
+- props에 따라 CSS가 동적으로 결정된다.
+- 조건부 스타일링, 테마 연동, 상태 기반 표현이 가능하다.
