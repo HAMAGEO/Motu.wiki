@@ -51,3 +51,12 @@ export const Wrapper = styled.button`
   background: coral;
 `
 ```
+
+`Button.tsx`
+``` tsx
+import * as Button from './Button.styles'
+
+export function Button({ children }) {
+  return <Button.Wrapper>{children}</Button.Wrapper>
+}
+```
