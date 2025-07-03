@@ -226,6 +226,41 @@ loader: ({ params }) =>
 - 페이지 컴포넌트 진입 전에 데이터를 자동으로 fetch하고 캐시한다.
 - router.prefetch() 또는 `<Link preload="intent">`로 prefetch 가능하다.
 
+> **Tanstack Router에서 prefetch 하는 방법**
+>
+> 1. `<Link preload="intent">`를 사용하면 마우스 hover, focus 시 prefetch를 수행한다. 내부적으로 loader에 있는 fetch 요청을 queryClient.prefetchQuery로 실행한다.
+> 2. 코드에 명시적으로 router.prefetch()를 작성하고 마우스 hover 감지 없이도 prefetch 시킬 수 있다. Tanstack Query 기반이기에 캐싱도 함께 적용된다.
+> 3. prefetch에 Suspense와 Loader를 통합할 수 있다. createRoute에 loader 옵션에 요청 로직을 작성하고, pendingComponent에는 로딩 컴포넌트를 errorComponent에는 에러 컴포넌트를 넣어준다. prefetch가 되면 loader가 호출되고 캐시에 데이터가 쌓인다. 페이지에 진입하면 다시 요청 안하고 캐시를 사용해 즉시 렌더링된다.
+
+React Router는 prefetch 기능이 공식적으로 내장되어있지는 않다.
+- `<Link>` 컴포넌트에 preload 같은 옵션이 없다.
+- loader 기능은 있지만 prefetch와 연결되어있지 않다.
+  - React Router의 loader는 페이지로 진입할 때 필요한 데이터를 로딩하는 함수이다.
+  - `<Route path="" element={} loader={() => fetch()}>`로 작성할 수 있고, 사용자가 해당 페이지에 진입하면 loader가 실행되고 useLoaderData()가 접근 가능한 데이터를 제공해준다.
+  - React Router의 loader는 진입할 때만 실행되고 자동으로 캐시되지는 않기 때문에, 사용자가 진입하기 전 loader를 먼저 실행하거나 캐시하는 방법은 없다.
+- 직접 fetch() 또는 Tanstack Query 등을 이용해서 수동으로 구현해야한다.
+
+```tsx
+import { useQueryClient } from '@tanstack/react-query'
+
+const queryClient = useQueryClient()
+
+const handleHover = () => {
+  queryClient.prefetchQuery({
+    queryKey: ['post', postId],
+    queryFn: () => fetchPost(postId),
+  })
+}
+
+return (
+  <Link to={`/post/${postId}`} onMouseEnter={handleHover}>
+    게시글 보기
+  </Link>
+)
+```
+
+onMouseEnter를 통해 사용자가 마우스를 감지하고 수동으로 prefetch한다. loader와 별도로 관리해야해서 코드 중복이 발생한다.
+
 ### 5. 중첩 라우트 구조
 **React Router**
 ```tsx
