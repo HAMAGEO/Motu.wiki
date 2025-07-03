@@ -202,7 +202,7 @@ loader: ({ params }) =>
   })
 ```
 - 페이지 컴포넌트 진입 전에 데이터를 자동으로 fetch하고 캐시한다.
-- router.prefetch() 또는 <Link preload="intent">로 prefetch 가능하다.
+- router.prefetch() 또는 `<Link preload="intent">`로 prefetch 가능하다.
 
 ### 5. 중첩 라우트 구조
 **React Router**
