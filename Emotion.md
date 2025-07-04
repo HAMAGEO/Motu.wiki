@@ -120,9 +120,8 @@ const Button = styled.button<{ primary?: boolean }>`
 ## 🧤 Emotion 성능 최적화하기
 > 자바스크립트를 실행할 때 styled(), css()가 해석되기 때문에 성능 문제가 발생할 수 있다.
 
-### Babel 플러그인으로 컴파일 타임 최적화
+### 플러그인으로 컴파일 타임 최적화
 
-`@emotion/babel-plugin`을 설치해준다.
 - 스타일을 미리 추출하고 className을 미리 생성한다.
 - 런타임 비용을 줄이고 `<style>` 삽입도 간소화한다.
 - Emotion을 정적 CSS처럼 사용 가능하게 변환해준다.
@@ -130,27 +129,6 @@ const Button = styled.button<{ primary?: boolean }>`
 > 플러그인을 통해 미리 생성된 className을 사용하고 번들 사이즈도 줄어 렌더링 속도가 빨라진다. 가능한 정적인 부분만 빌드 시점에 스타일로 변환해주기 때문에, 동적 스타일링이 필요한 부분은 런타임에 실행할 수 있다.
 
 **extractStatic: true 설정하기**
-
-`babel.config.js`
-```js
-module.exports = {
-  presets: ['@babel/preset-env', '@babel/preset-react'],
-  plugins: [
-    [
-      '@emotion',
-      {
-        sourceMap: true,            // 개발용 소스맵
-        autoLabel: 'dev-only',      // className 자동 네이밍
-        labelFormat: '[local]',     // local = 변수명 기반 라벨
-        cssPropOptimization: true,  // css prop 최적화
-        extractStatic: true         // 정적 스타일 분석
-      },
-    ],
-  ],
-}
-```
-- `extractStatic: true`로 설정하여 가능한 정적 스타일을 별도 CSS로 추출하도록 한다.
-- 정적인 스타일은 추출 가능하고, 동적인 것은 런타임에 남아 실행된다.
 
 ``` bash
 yarn add -D vite-plugin-babel
@@ -170,6 +148,9 @@ export default defineConfig({
   ],
 })
 ```
+
+- `extractStatic: true`로 설정하여 가능한 정적 스타일을 별도 CSS로 추출하도록 한다.
+- 정적인 스타일은 추출 가능하고, 동적인 것은 런타임에 남아 실행된다.
 
 **css 추출하기**
 ``` bash
@@ -198,3 +179,6 @@ export default defineConfig({
 2. 스타일 템플릿 리터럴 내부 분석
 3. props, 함수 호출 등 정적으로 평가 불가능한 부분은 런타임에 남김
 4. 나머지는 className + CSS로 변환하여 미리 추출
+
+정적인 스타일은 css 파일로 미리 추출하고, 런타임 시 Emotion의 캐시가 정적인 스타일을 자동으로 회피한다.
+> vite-plugin-emotion-css는 Emotion의 내부 캐시 코드에 패치를 걸어서 추출된 정적 스타일에 대해서는 이미 캐시에 존재한다고 자동 처리한다.
