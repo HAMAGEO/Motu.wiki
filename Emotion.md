@@ -7,6 +7,25 @@
 - ThemeProvider, Global 스타일, keyframes
 - 동적 스타일링, 조건부 스타일 지원
 
+### ✨ Emotion을 사용하기로 결정한 이유
+> 이전 프로젝트에서 styled-components와 Tailwind CSS를 사용했었다.
+
+**styled-components**
+- styled-components는 CSS-in-JS 라이브러리로 스타일 코드와 컴포넌트 코드를 분리해서 작성할 수 있는 점이 장점이었다.
+- 런타임에 동작하기 때문에 동적인 스타일링이 가능하여 조건부 스타일링이나 props 기반 스타일을 적용하기 편리했다.
+- SSR 환경에서 Hydration mismatch 문제가 발생하는 점과 더불어 번들 크기가 크고 런타임에 실행되어 렌더링이 느려진다는 단점이 있었다.
+
+**Tailwind CSS**
+- Tailwind CSS는 CSS-in-JS 라이브러리와 달리 className에 스타일을 작성해서 빠르게 디자인할 수 있다는 장점이 있었다.
+- 많은 스타일이 추가되면 코드가 가로로 길어진다는 점과 세부적으로 스타일링하는 것이 필요하게 되면 복잡해진다는 점이 아쉬웠다.
+- 동적 스타일링이 되지 않기 때문에 인라인 스타일을 통해 동적 스타일링을 적용해줘야 했다.
+
+**Emotion을 선택한 이유**
+- Emotion은 CSS-in-JS 라이브러리로 스타일 코드와 컴포넌트 분리가 가능하다.
+- styled-components와 마찬가지로 동적인 스타일링이 가능하고, 정적인 스타일은 컴파일 타임에 생성되게 최적화가 가능하다.
+- 타입스크립트 기반의 정확한 타입 추론이 가능하다.
+- 스타일 캐시의 경우 styled-components는 컴포넌트 단위로 캐시하지만, Emotion은 스타일 자체로 캐시하기 때문에 캐시 성능이 뛰어나다.
+
 ### Emotion이 등장한 이유
 - 기존 CSS/SASS의 한계
   - 클래스 중복이나 전역 오염
