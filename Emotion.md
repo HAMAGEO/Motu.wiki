@@ -129,10 +129,72 @@ const Button = styled.button<{ primary?: boolean }>`
 
 > 플러그인을 통해 미리 생성된 className을 사용하고 번들 사이즈도 줄어 렌더링 속도가 빨라진다. 가능한 정적인 부분만 빌드 시점에 스타일로 변환해주기 때문에, 동적 스타일링이 필요한 부분은 런타임에 실행할 수 있다.
 
+**extractStatic: true 설정하기**
+
+`babel.config.js`
+```js
+module.exports = {
+  presets: ['@babel/preset-env', '@babel/preset-react'],
+  plugins: [
+    [
+      '@emotion',
+      {
+        sourceMap: true,            // 개발용 소스맵
+        autoLabel: 'dev-only',      // className 자동 네이밍
+        labelFormat: '[local]',     // local = 변수명 기반 라벨
+        cssPropOptimization: true,  // css prop 최적화
+        extractStatic: true         // 정적 스타일 분석
+      },
+    ],
+  ],
+}
+```
+- `extractStatic: true`로 설정하여 가능한 정적 스타일을 별도 CSS로 추출하도록 한다.
+- 정적인 스타일은 추출 가능하고, 동적인 것은 런타임에 남아 실행된다.
+
+``` bash
+yarn add -D vite-plugin-babel
+```
+`vite.config.ts`
+``` ts
+import { defineConfig } from 'vite'
+import babel from 'vite-plugin-babel'
+
+export default defineConfig({
+  plugins: [
+    babel({
+      babelConfig: {
+        plugins: [['@emotion', { sourceMap: true, extractStatic: true }]],
+      },
+    }),
+  ],
+})
+```
+
+**css 추출하기**
+``` bash
+yarn add -D vite-plugin-emotion-css
+```
+Emotion + Vite에서 정적 CSS 파일이 추출 가능한 실험적 플러그인이다.
+
+`vite.config.ts`
+```ts
+
+export default defineConfig({
+  plugins: [
+    react(),
+    emotion({
+      // output: 'dist/emotion.css'
+    }),
+  ],
+})
+```
+- 이 플러그인은 정적 스타일만 추출한다.
+- 추출한 결과물은 기본적으로 dist/emotion.css로 생성되고, 이 css 파일을 index.html에 연결해줘야 한다.
+
 **동작 흐름**
 
 1. Babel 플러그인 실행 
 2. 스타일 템플릿 리터럴 내부 분석
 3. props, 함수 호출 등 정적으로 평가 불가능한 부분은 런타임에 남김
 4. 나머지는 className + CSS로 변환하여 미리 추출
-
