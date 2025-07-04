@@ -17,6 +17,27 @@
 
 > Emotion은 더 가볍고 빠르며, 유연하고 타입스크립트 친화적인 CSS-in-JS를 목표로 등장했다.
 
+### Emotion의 스타일 캐싱
+> 동일한 스타일이 여러 번 생성되지 않도록 해시 기반 className을 캐싱하고 재사용한다.
+
+``` tsx
+const Button = styled.button`
+  background: blue;
+`
+```
+
+```ts
+.cache.insert('.css-abc123', 'background: blue;')
+```
+
+- Button의 `background: blue` 스타일을 해시하여 css-abc123이라는 className을 만든다.
+- 해당 className을 기준으로 스타일이 삽입되었는지 확인한다.
+- 전체 스타일 블록 단위로 해시(className)를 생성하고 캐싱하기 때문에, 스타일이 조금이라도 다르면 다른 className으로 생성된다.
+
+☑️ **캐시를 잘 활용하기 위해서 스타일 중복을 명시적으로 분리하면 좋다. 중복되는 스타일을 css 변수로 분리하고 재사용하면 캐시를 잘 활용할 수 있다.**
+
+> Emotion은 내부적으로 캐시 인스턴스를 관리하고 해당 캐시는 JS 메모리 내에 존재한다. 각 CSS 조각은 해시값인 className을 키로 저장된다. 
+
 ## ⚙️ Emotion 사용하기
 ``` bash
 yarn add @emotion/react @emotion/styled
