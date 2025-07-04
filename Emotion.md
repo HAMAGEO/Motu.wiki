@@ -117,6 +117,47 @@ const Button = styled.button<{ primary?: boolean }>`
 
 정적 스타일링으로 런타임에 CSS를 생성하지 않으므로 JS 실행 비용이 존재하지 않지만, 복잡한 동적 표현이 어렵고 props 기반 조건부 스타일도 제한된다.
 
+## 💅 Emotion이 styled-components보다 좋은 점
+
+### 컴파일 타임 해석
+> styled-components는 런타임 비용이 더 크고 번들 크기가 더 크다. 주로 런타임 기반 구조, 의존성 크기, 컴파일 타임 최적화 부족 때문이다.
+
+Emotion은 Babel 플러그인으로 컴파일 타임에 스타일 해석이 가능하다. 그러나 styled-components는 무조건 런타임에 스타일을 해석한다.
+
+### 번들 크기와 의존성
+> srtyled-components는 기본 번들 크기가 10~15KB이지만, Emotion은 5~8KB이다. 또한 Emotion은 트리 쉐이킹 최적화가 styled-components보다 좋다.
+
+Emotion은 보다 모듈화된 구조이고 필요한 기능만 import할 수 있어 트리 쉐이킹 효과가 크다.
+
+### 캐시와 삽입 방식
+> styled-components는 태그 단위로 해시되지만, Emotion은 스타일 단위로 세분화하여 캐싱한다. styled-components는 중복된 스타일의 일부만 처리하지만 Emotion은 정교하게 처리한다.
+
+- styled-components는 컴포넌트 태그 단위로 해시한다. 컴포넌트마다 새 className을 가지고 중복도 컴포넌트 단위로 확인한다.
+- Emotion은 스타일 문자열 단위로 해시한다. 스타일 문자열이 같으면 재사용한다.
+
+``` tsx
+const Button = styled.button`
+  color: red;
+`
+
+const Title = styled.h1`
+  color: red;
+`
+```
+
+- styled-components는 Button, Title이 각각 다른 컴포넌트 이름이기 때문에 똑같은 스타일이라도 서로 다른 해시(className)로 처리된다. 
+- Emotion은 두 스타일의 문자열이 완전히 동일하면 내부적으로 같은 해시값을 부여하고 재사용한다. 스타일 내용을 기준으로 해시/캐싱하기 때문에 중복 제거가 더 정밀하다.
+
+### 타입 추론
+> Emotion은 처음부터 타입스크립트로 개발된 라이브러리이며, 내부 타입 구조가 정교하게 설계되어 props 기반 스타일 추론이 뛰어나다.
+
+- styled-components는 자바스크립트로 개발되고 타입 정의는 따로 @types/styled-components에서 제공된다.
+  - 타입스크립트와 자바스크립트 사이의 동기화가 느리고 완전하지 않다.
+  - `styled(Component)<Props>()` 같은 제네릭 추론에 약하다.
+- Emotion은 처음부터 타입스크립트로 작성되었다.
+  - 라이브러리의 모든 styled, css, ThemeProvider, jsx 등이 타입스크립트 기반 추론으로 작동한다.
+  - 타입스크립트 컴파일러가 Emotion 코드 내부까지 직접 타입을 추적할 수 있기 때문에 정확한 추론이 가능하다.
+
 ## 🧤 Emotion 성능 최적화하기
 > 자바스크립트를 실행할 때 styled(), css()가 해석되기 때문에 성능 문제가 발생할 수 있다.
 
