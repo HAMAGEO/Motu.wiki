@@ -1,8 +1,8 @@
 작성 중
 
-## WebSocket
+## ↔️ WebSocket
 
-## SSE (Server-Sent Event)
+## ➡️ SSE (Server-Sent Event)
 > SSE는 클라이언트가 서버에 연결을 맺으면, 서버가 클라이언트에 실시간으로 데이터를 지속적으로 push하는 기술
 
 - HTTP 기반의 단방향 실시간 통신
