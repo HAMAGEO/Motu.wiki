@@ -46,6 +46,26 @@ sse.onmessage = (event) => {
 }
 ```
 
+### 서버가 실시간 데이터를 어떻게 push할 수 있을까?
+예를 들어 코인 체결 내역을 실시간으로 SSE로 클라이언트에 push하는 상황을 생각해볼 수 있다.
+
+**서버**
+- 백엔드가 업비트와 WebSocket 연결을 유지한다.
+  - 업비트에 WebScoket으로 연결하여 체결 내역을 계속 수신한다.
+- 수신 받은 데이터를 SSE를 통해 사용자에게 push한다.
+  - 클라이언트는 SSE로 백엔드에 연결한다. (/sse/trade)
+  - 서버는 받은 체결 데이터를 각 SSE에 연결된 유저에게 전달한다.
+
+```ts
+업비트_websocket.on('message', (data) => {
+  sseClients.forEach(client => {
+    client.res.write(`data: ${data}\n\n`);
+  });
+});
+```
+- 서버는 실시간 데이터를 외부에서 수신한다.
+- SSE로 클라이언트에게 push한다.
+
 ### SSE를 사용하면 좋은 곳
 - 코인 실시간 체결 데이터: 백엔드가 실시간으로 체결 정보를 push
 - 호가창 데이터: 실시간으로 수량, 가격 변경을 push
