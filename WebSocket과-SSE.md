@@ -18,26 +18,26 @@
 
 ### 전체 흐름
 
-1. 클라이언트에서 EventSource로 연결
+**1. 클라이언트에서 EventSource로 연결**
 ``` ts
 const sse = new EventSource('/stream/trades');
 ```
 서버에 연결을 요청한다.
 
-2. 서버는 Content-Type: text/event-stream으로 응답
+**2. 서버는 Content-Type: text/event-stream으로 응답**
 ``` ts
 res.setHeader('Content-Type', 'text/event-stream');
 res.write('data: {"price": 50000, "volume": 1.2}\n\n');
 ```
 
-3. 이후 서버는 원하는 타이밍에 데이터를 계속 push
+**3. 이후 서버는 원하는 타이밍에 데이터를 계속 push**
 ``` ts
 setInterval(() => {
   res.write(`data: ${JSON.stringfy(data)}\n\n`);
 }, 1000);
 ```
 
-4. 클아이언트에서는 메세지를 수신하여 UI 업데이트
+**4. 클아이언트에서는 메세지를 수신하여 UI 업데이트**
 
 ``` ts
 sse.onmessage = (event) => {
