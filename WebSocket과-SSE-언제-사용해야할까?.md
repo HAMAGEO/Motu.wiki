@@ -117,3 +117,5 @@ SSE를 사용할 때 `단점`은 다음과 같다.
     - WebSocket은 ping/pong 프레임으로 연결 유지 감지가 가능하다.
 
 ## 🐥 
+
+### SSE는 항상 WebSocket보다 성능이 좋을까?
