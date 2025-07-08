@@ -1,5 +1,5 @@
 ## 소개
-🌟 [서비스 소개](https://github.com/HAMAGEO/.github/wiki) <br/>
+🌟 [서비스 소개](https://github.com/HAMAGEO/hamageo/wiki) <br/>
 ✏️ [기획]() <br/>
 🎨 [디자인]() <br/>
 
@@ -21,24 +21,24 @@
 
 ## 학습 정리
 **[공통]하마아거🐽** <br/>
-[🫐 Yarn Berry란 무엇일까](https://github.com/HAMAGEO/.github/wiki/Yarn-Berry란-무엇일까) <br/>
-[💥 TypeScript Strict Mode 설정하기](https://github.com/HAMAGEO/.github/wiki/TypeScript-Strict-Mode-설정하기) 
+[🫐 Yarn Berry란 무엇일까](https://github.com/HAMAGEO/hamageo/wiki/Yarn-Berry란-무엇일까) <br/>
+[💥 TypeScript Strict Mode 설정하기](https://github.com/HAMAGEO/hamageo/wiki/TypeScript-Strict-Mode-설정하기) 
 <br/>
-[🔍 WebSocket과 SSE 알아보기](https://github.com/HAMAGEO/.github/wiki/WebSocket과-SSE-알아보기) <br/>
+[🔍 WebSocket과 SSE 알아보기](https://github.com/HAMAGEO/hamageo/wiki/WebSocket과-SSE-알아보기) <br/>
 
 **[FE]아거🐊** <br/>
-[📔 Storybook 사용하기](https://github.com/HAMAGEO/.github/wiki/Storybook-사용하기) <br/>
-[👻 상태 관리를 Jotai로](https://github.com/HAMAGEO/.github/wiki/상태-관리를-Jotai로) <br/>
-[🏘️ Tanstack Router를 선택한 이유](https://github.com/HAMAGEO/.github/wiki/Tanstack-Router를-선택한-이유) <br/>
-[🙂 스타일링 라이브러리 Emotion](https://github.com/HAMAGEO/.github/wiki/스타일링-라이브러리-Emotion) <br/>
+[📔 Storybook 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Storybook-사용하기) <br/>
+[👻 상태 관리를 Jotai로](https://github.com/HAMAGEO/hamageo/wiki/상태-관리를-Jotai로) <br/>
+[🏘️ Tanstack Router를 선택한 이유](https://github.com/HAMAGEO/hamageo/wiki/Tanstack-Router를-선택한-이유) <br/>
+[🙂 스타일링 라이브러리 Emotion](https://github.com/HAMAGEO/hamageo/wiki/스타일링-라이브러리-Emotion) <br/>
 
 **[BE]하마🦛** <br/>
-[🤟 Swagger 사용하기](https://github.com/HAMAGEO/.github/wiki/Swagger-사용하기) <br/>
-[🌪️ Winston 사용하기](https://github.com/HAMAGEO/.github/wiki/Winston-사용하기) <br/>
+[🤟 Swagger 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Swagger-사용하기) <br/>
+[🌪️ Winston 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Winston-사용하기) <br/>
 
 
 ## 회의록
-🗓️ [회의록 캘린더](https://github.com/HAMAGEO/.github/wiki/회의록-캘린더)
+🗓️ [회의록 캘린더](https://github.com/HAMAGEO/hamageo/wiki/회의록-캘린더)
 
 ## 회고
 💭 [회고록]()
