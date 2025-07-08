@@ -15,7 +15,23 @@
 **1. 클라이언트가 서버에 WebSocket 연결 요청**
 ```ts
 const socket = new WebSocket('wss://example.com/ws');
+```
 
+**2. 서버가 응답을 보내 연결 승인**
+
+``` ts
+const server = http.createServer();
+const wss = new WebSocket.Server({ server });
+
+server.listen(3000, () => {
+  console.log('서버 실행 중');
+});
+```
+
+**3. 연결이 성립되면 WebSocket 통신 시작하며 양방향 송수신**
+
+`클라이언트`
+```ts
 socket.onopen = () => {
   socket.send('hello server');
 };
@@ -29,12 +45,8 @@ socket.onclose = () => {
 };
 ```
 
-**2. 서버가 응답을 보내 연결 승인**
-
-``` ts
-const server = http.createServer();
-const wss = new WebSocket.Server({ server });
-
+`서버`
+```ts
 wss.on('connection', (ws, req) => {
   console.log('클라이언트 연결');
 
@@ -47,15 +59,7 @@ wss.on('connection', (ws, req) => {
     console.log('클라이언트 연결 종료');
   });
 });
-
-server.listen(3000, () => {
-  console.log('서버 실행 중');
-});
 ```
-
-**3. 연결이 성립되면 WebSocket 통신 시작**
-
-**4. 클라이언트와 서버 간 양방향 데이터 송수신**
 
 ### 어떻게 실시간 통신이 가능할까?
 > 한 번 연결을 맺고 연결을 끊지 않고 유지하는 것이 핵심이다. 연결이 유지되는 동안 서버는 클라이언트에게 자유롭게 메세지를 보낼 수 있다.
