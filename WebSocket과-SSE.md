@@ -1,6 +1,7 @@
-작성 중
-
 ## ↔️ WebSocket
+![image](https://github.com/user-attachments/assets/eb868cf9-bf0e-4ef4-99b6-bc8ea96652b9)
+
+
 > WebSocket은 브라우저와 서버 간의 양방향 통신을 지속적으로 유지할 수 있는 프로토콜
 
 - HTTP와 다르게 클라이언트와 서버가 연결을 하면 계속 유지하며 양쪽이 자유롭게 데이터를 주고 받음
@@ -77,6 +78,9 @@ wss.on('connection', (ws, req) => {
 - 실시간 위치 추적 시스템: 클라이언트 위치를 서버로 전송하고 다른 유저에게 전달
 
 ## ➡️ SSE (Server-Sent Event)
+![image](https://github.com/user-attachments/assets/77c1a13c-4d39-4fc9-9dc6-5968712d065f)
+
+
 > SSE는 클라이언트가 서버에 연결을 맺으면, 서버가 클라이언트에 실시간으로 데이터를 지속적으로 push하는 기술
 
 - HTTP 기반의 단방향 실시간 통신
