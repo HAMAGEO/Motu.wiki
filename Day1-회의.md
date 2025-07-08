@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/be8cf840-3290-4808-918b-5c34bdf36166" width="80%" />
+  <img src="https://github.com/user-attachments/assets/be8cf840-3290-4808-918b-5c34bdf36166" width="90%" />
 </div>
 
 ## ⛳️ 완료 사항
