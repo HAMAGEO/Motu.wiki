@@ -42,6 +42,11 @@ setInterval(() => {
 **4. 클아이언트에서는 메세지를 수신하여 UI 업데이트**
 
 ``` ts
+sse.onopen = (event) => {
+  console.log('SSE 연결 성공', event);
+  setConnectionStatus('connected');
+};
+
 sse.onmessage = (event) => {
   const data = JSON.parse(event.data);
   console.log(data);
