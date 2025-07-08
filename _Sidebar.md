@@ -34,7 +34,7 @@
 [🤟 Swagger 사용하기](https://github.com/HAMAGEO/.github/wiki/Swagger-사용하기) <br/>
 
 ## 회의록
-🗓️ [회의록 캘린더]()
+🗓️ [회의록 캘린더](https://github.com/HAMAGEO/.github/wiki/회의록-캘린더)
 
 ## 회고
 💭 [회고록]()
