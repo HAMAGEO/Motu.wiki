@@ -31,6 +31,28 @@ socket.onclose = () => {
 
 **2. 서버가 응답을 보내 연결 승인**
 
+``` ts
+const server = http.createServer();
+const wss = new WebSocket.Server({ server });
+
+wss.on('connection', (ws, req) => {
+  console.log('클라이언트 연결');
+
+  ws.on('message', (message) => {
+    console.log('클라이언트로부터 받은 메세지', message.toString());
+    ws.send('서버 응답');
+  });
+
+  ws.on('close', () => {
+    console.log('클라이언트 연결 종료');
+  });
+});
+
+server.listen(3000, () => {
+  console.log('서버 실행 중');
+});
+```
+
 **3. 연결이 성립되면 WebSocket 통신 시작**
 
 **4. 클라이언트와 서버 간 양방향 데이터 송수신**
