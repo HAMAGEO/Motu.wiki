@@ -5,7 +5,7 @@
 
 ## 개발 일지
 **[공통]하마아거🐽** <br/>
-⚙️ [예시]() <br/>
+🐣 [WebSocket vs SSE: 캔들, 체결 내역, 호가창](https://github.com/HAMAGEO/hamageo/wiki/WebSocket-vs-SSE:-캔들,-체결-내역,-호가창) <br/>
 
 **[FE]아거🐊** <br/>
 
