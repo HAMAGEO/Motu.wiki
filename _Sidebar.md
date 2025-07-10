@@ -35,6 +35,7 @@
 **[BE]하마🦛** <br/>
 [🤟 Swagger 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Swagger-사용하기) <br/>
 [🌪️ Winston 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Winston-사용하기) <br/>
+[📄 AsyncAPI 사용하기](https://github.com/HAMAGEO/hamageo/wiki/AsyncAPI-사용하기) <br/>
 
 
 ## 회의록
