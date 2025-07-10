@@ -1,3 +1,7 @@
+
+<img width="100%" src="https://github.com/user-attachments/assets/82793421-3d91-4dcb-947e-3675368e82b2" />
+
+
 ## ⛳️ 완료 사항
 
 ### 하마
