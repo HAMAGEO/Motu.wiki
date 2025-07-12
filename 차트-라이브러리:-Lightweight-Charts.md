@@ -22,8 +22,9 @@ yarn add lightweight-charts
 
 ## 사용 방법
 
+### 기본 차트 만들기
 ``` tsx
-export const ChartBase() {
+export default function ChartBase() {
   const ref = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi>();
   const candleRef = useRef<ISeriesApi<"CandleStick">>();
@@ -82,5 +83,31 @@ export const ChartBase() {
   }, [candles, volumes, maData]);
 
   return <div ref={ref} style={{ width: "100%" }} />
+};
+```
+
+### 다중 페인 적용
+> 페인이란 영역을 의미하고, 하나의 차트 안에 여러 페인을 만들 수 있다. 상단 영역은 캔들스틱 차트, 하단 영역에는 거래량 차트를 배치할 수 있는 것이다.
+
+``` tsx
+export default function MultiPaneChart({ candles, volumes }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const chart = createChart(ref.current, { width: ref.current.clientWidth, height: 500 });
+
+    // 상단 페인: 캔들스틱 차트
+    const pane1 = chart.split(0.7);
+    const cs = pane1.addCandlestickSeries();
+    cs.setData(candles);
+
+    // 하단 페인: 거래량
+    const pane2 = chart.split(0.3);
+    const vs = pane2.addHistogramSeries({ priceFormat: { type: "volume" } });
+    vs.setData(volumes);
+
+    return () => chart.remove();
+  }, [candles, volumes]);
+  return <div ref={ref} style={{ width: "100%" }}>
 };
 ```
