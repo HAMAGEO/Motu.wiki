@@ -35,6 +35,7 @@ export default function ChartBase() {
     if (!ref.current) return;
 
     // 1. 차트 생성
+    // createChart: Canvas 기반 차트를 만들어주고 IChartApi 객체를 반환
     const chart = createChart(ref.current, {
       width: ref.current.clientWidth,
       height: 400,
@@ -46,6 +47,8 @@ export default function ChartBase() {
     chartRef.current = chart;
 
     // 2. 캔들 시리즈
+    // addCandllestickSeries: 캔들스틱 차트용 시리즈 추가
+    // setData: 과거 데이터 세팅
     const candleSeries = chart.addCandlestickSeries({
       upColor: "", downColor: "", wickVisible: true
     });
@@ -53,6 +56,7 @@ export default function ChartBase() {
     candleRef.current = candleSeries;
 
     // 3. 거래량(히스토그램)
+    // priceFormat: { type: "volume" }: 거래량 전용 포맷
     if (volumes) {
       const hist = chart.addHistogramSeries({
         priceFormat: { type: "volume" },
@@ -64,6 +68,8 @@ export default function ChartBase() {
     }
 
     // 4. 이동평균선
+    // addLineSeries: 선 차트용 시리즈 추가
+    // maRef: 보관하여 나중에 maRef.current.update로 실시간 업데이트 가능
     if (maData) {
       const line = chart.addLineSeries({ lineWidth: 2 });
       line.setData(maData);
@@ -110,4 +116,64 @@ export default function MultiPaneChart({ candles, volumes }) {
   }, [candles, volumes]);
   return <div ref={ref} style={{ width: "100%" }}>
 };
+```
+### 영역 나누고 캔들 차트와 이동평균선 합치기
+기본 차트 만들기는 모든 것을 합쳐서 만드는 것이고, 다중 페인은 영역을 나눠 그리는 방식이었다.
+
+> 차트를 두 영역으로 나누되, 상단은 캔들스틱 차트와 이동평균선을 합치고 아래 영역에는 거래량을 보여주는 차트를 만들 수도 있다.
+
+``` tsx
+export default function CombinedPaneChart({ candles, volumes, maData }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi>();
+  const mainSeriesRef = useRef<ISeriesApi<"Candlestick">>();
+  const maRef = useRef<ISeriesApi<"Line">>();
+  const volumeRef = useRef<ISeriesApi<"Histogram">>();
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    // 1. 차트 컨테이너 생성 
+    const chart = createChart(ref.current, { width: ref.current.clientWidth, height: 500 });
+    chartRef.current = chart;
+
+    // 2. 상단 페인: 70% 영역
+    const pane1 = chart.split(0.7);
+    const candleSeries = pane1.addCandlestickSeries({
+      upColor: "#26a69a", downColor: "#ef5350", wickVisible: true
+    });
+    candleSeries.setData(candles);
+    mainSeriesRef.current = candleSeries;
+
+    // 3. MA(이동평균선)를 겹쳐 그리기
+    if (maData) {
+      const maSeries = pane1.addLineSeries({ lineWidth: 2 });
+      maSeries.setData(maData);
+      maRef.current = maSeries;
+    }
+
+    // 4. 하단 페인: 30% 영역
+    const pane2 = chart.split(0.3);
+    const volSeries = pane2.addHistogramSeries({
+      priceFormat: { type: "volume" },
+      priceScaleId: "",
+      scaleMargins: { top: 0.1, bottom: 0 }
+    });
+    volSeries.setData(volumes);
+    volumeRef.current = volSeries;
+
+    // 5. 리사이즈 대응
+    const handleResize = () => {
+      chart.applyOptions({ width: ref.current!.clientWidth });
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      chart.remove();
+    };
+  }, [candles, volumes, maData]);
+
+  return <div ref={ref} style={{ width: "100%" }} />;
+}
 ```
