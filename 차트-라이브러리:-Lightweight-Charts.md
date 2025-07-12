@@ -39,9 +39,9 @@ export default function ChartBase() {
       width: ref.current.clientWidth,
       height: 400,
       layout: { backgroundColor: "#fff", textColor: "#000" },
-      grid: { vertLines: { color: "eee" }, horzLines: { color: "eee" } },
-      rightPriceScale: { borderColor: "ccc" },
-      timeScale: { borderColor: "ccc", timeVisible: true }
+      grid: { vertLines: { color: "#eee" }, horzLines: { color: "#eee" } },
+      rightPriceScale: { borderColor: "#ccc" },
+      timeScale: { borderColor: "#ccc", timeVisible: true }
     });
     chartRef.current = chart;
 
