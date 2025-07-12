@@ -42,7 +42,7 @@ yarn add lightweight-charts
 레이아웃, 테마|배경·격자·텍스트 색상, 라이트/다크 모드|chart.applyOptions({ layout…, grid… })
 반응형, 터치 최적화|모바일 터치, 휠 확대/축소, 드래그 지원|기본 내장
 
-## 사용 방법
+## 🔍 사용 방법
 
 ### 기본 차트 만들기
 ``` tsx
@@ -200,7 +200,7 @@ export default function CombinedPaneChart({ candles, volumes, maData }: Props) {
 }
 ```
 
-## 데이터
+## 📊 데이터
 
 ### 캔들스틱 차트 데이터
 
@@ -222,7 +222,7 @@ interface Volume extends HistogramData {
 }
 ```
 
-## 이동평균선 구현하기
+## 📈 이동평균선 구현하기
 > `이동평균`에서 이동은 날짜의 창이 한 칸씩 옆으로 움직인다는 뜻이다. 평균은 그 창에 있는 숫자들의 합을 개수로 나눈 값이다. 즉, n일 동안의 평균을 계속해서 계산하는 방법이다.
 
 ``` ts
@@ -248,7 +248,7 @@ const maSeries = chart.addLineSeries({ lineWidth: 2 });
 maSeries.setData(maData);
 ```
 
-## 사용자와의 상호작용
+## 🙌 사용자와의 상호작용
 ### 1. 차트 스크롤
 ``` ts
 chart.applyOptions({
