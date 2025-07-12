@@ -31,6 +31,7 @@
 [👻 상태 관리를 Jotai로](https://github.com/HAMAGEO/hamageo/wiki/상태-관리를-Jotai로) <br/>
 [🏘️ Tanstack Router를 선택한 이유](https://github.com/HAMAGEO/hamageo/wiki/Tanstack-Router를-선택한-이유) <br/>
 [🙂 스타일링 라이브러리 Emotion](https://github.com/HAMAGEO/hamageo/wiki/스타일링-라이브러리-Emotion) <br/>
+[🪶 차트 라이브러리: Lightweight Charts](https://github.com/HAMAGEO/hamageo/wiki/차트-라이브러리:-Lightweight-Charts) <br/>
 
 **[BE]하마🦛** <br/>
 [🤟 Swagger 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Swagger-사용하기) <br/>
