@@ -1,0 +1,86 @@
+## 🪶 Lightweight Charts란 무엇일까?
+TradingView의 Lightweight Charts 라이브러리는 Canvas 기반으로 구현되어 번들 크기가 작고 대량 데이터도 부드럽게 렌더링한다.
+
+**설치**
+``` bash
+yarn add lightweight-charts
+```
+
+### 주요 기능
+
+구분 | 기능 설명 | 관련 API/옵션
+:-:|:-:|:-:
+차트 타입|캔들스틱/바/라인/에어리어/베이스라인 등 기본 타입 제공|addCandlestickSeries()
+히스토그램|거래량 등 막대형 차트|addHistogramSeries()
+오버레이|여러 시리즈 겹치기(가격+지표)|여러 series 등록 후 resize·setData
+다중 페인|독립 축을 가진 멀티/패널 레이아웃|v5부터 split() API 지원
+커스텀 시리즈|플러그인 형태로 새로운 시리즈 타입 개발 가능|Series Plugin API
+툴팁, 크로스헤어|교차선, 툴팁, 마우스 휠 줌, 스케일링 옵션|crosshair, timeScale
+마커/가격선|특정 이벤트 지점 표시, 수평선 등|series.setMarkers(), chart.addPriceLine()
+레이아웃, 테마|배경·격자·텍스트 색상, 라이트/다크 모드|chart.applyOptions({ layout…, grid… })
+반응형, 터치 최적화|모바일 터치, 휠 확대/축소, 드래그 지원|기본 내장
+
+## 사용 방법
+
+``` tsx
+export const ChartBase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi>();
+  const candleRef = useRef<ISeriesApi<"CandleStick">>();
+  const volumeRef = useRef<ISeriesApi<"Histogram">>();
+  const maRef = useRef<ISeriesApi<"Line">>();
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    // 1. 차트 생성
+    const chart = createChart(ref.current, {
+      width: ref.current.clientWidth,
+      height: 400,
+      layout: { backgroundColor: "#fff", textColor: "#000" },
+      grid: { vertLines: { color: "eee" }, horzLines: { color: "eee" } },
+      rightPriceScale: { borderColor: "ccc" },
+      timeScale: { borderColor: "ccc", timeVisible: true }
+    });
+    chartRef.current = chart;
+
+    // 2. 캔들 시리즈
+    const candleSeries = chart.addCandlestickSeries({
+      upColor: "", downColor: "", wickVisible: true
+    });
+    candleSeries.setData(candles);
+    candleRef.current = candleSeries;
+
+    // 3. 거래량(히스토그램)
+    if (volumes) {
+      const hist = chart.addHistogramSeries({
+        priceFormat: { type: "volume" },
+        priceScaledId: "", // 메인 축 공유
+        scaleMargins: { top: 0.8, bottom: 0 },
+      });
+      hist.setData(volumes);
+      volumeRef.current = hist;
+    }
+
+    // 4. 이동평균선
+    if (maData) {
+      const line = chart.addLineSeries({ lineWidth: 2 });
+      line.setData(maData);
+      maRef.current = line;
+    }
+
+    // 5. 리사이즈 대응
+    const handleResize = () => {
+      chart.applyOptions({ width: ref.current!.clientWidth });
+    }; 
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      chart.remove();
+    }
+  }, [candles, volumes, maData]);
+
+  return <div ref={ref} style={{ width: "100%" }} />
+};
+```
