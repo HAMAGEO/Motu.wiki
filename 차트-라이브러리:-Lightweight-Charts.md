@@ -178,7 +178,7 @@ export default function CombinedPaneChart({ candles, volumes, maData }: Props) {
 }
 ```
 
-## 데이터 형식
+## 데이터
 
 ### 캔들스틱 차트 데이터
 
@@ -224,4 +224,55 @@ interface MAData {
 ``` ts
 const maSeries = chart.addLineSeries({ lineWidth: 2 });
 maSeries.setData(maData);
+```
+
+## 사용자와의 상호작용
+### 1. 차트 스크롤
+``` ts
+chart.applyOptions({
+  timeScale: {
+    rightOffset: 1, // 차트가 최신 데이터에 고정되지 않도록 허용
+    lockVisibleTimeRangeOnResize: true, // 마우스 드래그 활성화 여부
+    visible: true, // 스크롤바 보이기/숨기기
+  }
+});
+```
+
+### 2. 차트 확대/축소
+``` ts
+chart.applyOptions({
+  timeScale: {
+    barSpacing: 10, // 바 너비 조절
+    minBarSpacing: 2,
+    maxBarSpacing: 50,
+  }
+});
+
+chart.timeScale().fitContent(); // 특정 시간 범위만큼 보이도록 자동 맞춤
+```
+
+### 3. 마커 기능
+**Markers: 도형**
+``` ts
+series.setMarker([
+  {
+    time: UTCTimestamp,
+    position: "belowBar" // 마커 위치: "aboveBar"(캔들 위) | "belowBar"(캔들 아래) | "inBar"(캔들 안) 
+    color: "blue",
+    shape: "arrowUp", // "circle" | "square" | "arrowUp" | "arrowDown"
+    text: "BUY" // 마커 옆 표시할 라벨
+  }
+]);
+```
+
+**Price Lines: 수평선**
+``` ts
+chart.addPriceLine({
+  price: currentPrice,
+  color: "orange",
+  lineWidth: 1,
+  lineStyle: 2, // 0 = solid, 1 = Dashed, 2 = Dotted
+  axisLabelVisible: true,
+  title: "현재가"
+});
 ```
