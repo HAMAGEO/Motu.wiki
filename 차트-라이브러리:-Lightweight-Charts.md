@@ -177,3 +177,52 @@ export default function CombinedPaneChart({ candles, volumes, maData }: Props) {
   return <div ref={ref} style={{ width: "100%" }} />;
 }
 ```
+
+## 데이터 형식
+
+### 캔들스틱 차트 데이터
+
+```ts
+interface Candle extends CandlestickData {
+  time: UTCTimestamp;
+  open: number;  // 시가
+  high: number;  // 고가
+  low: number;   // 저가
+  close: number; // 종가
+}
+```
+
+### 거래량 데이터
+``` ts
+interface Volume extends HistogramData {
+  time: UTCTimestamp;
+  value: number; // 거래량
+}
+```
+
+## 보조지표 구현하기
+### 이동평균선 구현하기
+> `이동평균`에서 이동은 날짜의 창이 한 칸씩 옆으로 움직인다는 뜻이다. 평균은 그 창에 있는 숫자들의 합을 개수로 나눈 값이다. 즉, n일 동안의 평균을 계속해서 계산하는 방법이다.
+
+``` ts
+interface MAData {
+  time: UTCTimestamp;
+  value: number; // 이동평균 값
+}
+```
+
+예를 들어, 3일 이동 평균을 구한다면 5일동안 종가가 주어져있다고 가정한다. 3일 이동 평균이기에 1, 2번째 날은 3일 치의 데이터가 없으므로 넘어가고, 3일차부터 3일 이동 평균을 구할 수 있다.
+- 3일차의 이동 평균: 1, 2, 3일의 데이터를 평균낸 값
+- 4일차의 이동 평균: 2, 3, 4일의 데이터를 평균낸 값
+- 5일차의 이동 평균: 3, 4, 5일의 데이터를 평균낸 값
+
+이동평균은 데이터가 오르락내리락할 때 단기적인 등락을 줄여, 전반적인 추세를 한 눈에 보기 위해 사용한다.
+
+1. `종가`를 담은 배열을 가져온다.
+2. 해당 종가 배열을 통해 n일 이동평균 값을 구하기 위해 특정 날짜로부터 앞으로 가서 n일차까지의 종가를 계산해 평균을 계산한다.
+3. 계산한 이동평균 값 배열을 setData로 넘겨준다.
+
+``` ts
+const maSeries = chart.addLineSeries({ lineWidth: 2 });
+maSeries.setData(maData);
+```
