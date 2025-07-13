@@ -37,6 +37,8 @@
 [🤟 Swagger 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Swagger-사용하기) <br/>
 [🌪️ Winston 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Winston-사용하기) <br/>
 [📄 AsyncAPI 사용하기](https://github.com/HAMAGEO/hamageo/wiki/AsyncAPI-사용하기) <br/>
+[🏦 MySQL vs PostgreSQL](https://github.com/HAMAGEO/hamageo/wiki/MySQL-vs-PostgreSQL) <br/>
+
 
 
 ## 회의록
