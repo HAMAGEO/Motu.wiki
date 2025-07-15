@@ -29,8 +29,8 @@ export const coinHandlers = [
 **browser.ts**
 
 ``` ts
-import { setupWorker } from 'msw';
-import { coinHandlers } from './handlers/coins';
+import { setupWorker } from "msw";
+import { coinHandlers } from "./handlers/coins";
 
 export const worker = setupWorker(...coinHandlers);
 ```
@@ -40,7 +40,7 @@ export const worker = setupWorker(...coinHandlers);
 `main.tsx`
 ```
 if (import.meta.env.DEV) {
-  const { worker } = await import('./mocks/browser');
+  const { worker } = await import("./mocks/browser");
   worker.start();
 }
 ```
@@ -52,15 +52,32 @@ main.tsx 파일에 개발 환경에서 MSW가 작동될 수 있도록 코드를 
 yarn add msw-storybook-addon
 ```
 
-**preview.tsx 파일 수정하기**
+**.storybook/main.ts 파일 수정**
+``` ts
+const config = {
+  addons: [
+    ...,
+    "msw-storybook-addon"
+  ]
+}
+```
+
+**.storybook/preview.tsx 파일 수정**
 ``` tsx
-import { initialize, mswDecorator } from 'msw-storybook-addon';
+import { initialize, mswDecorator } from "msw-storybook-addon";
+
+if (typeof global.process === "undefined") {
+  worker.start(); 
+}
 
 initialize();
 
 const preview = {
   parameters: {
-    ...
+    ...,
+    msw: {
+      handlers: coinHandlers
+    },
   },
   decorators: [mswDecorator]
 };
