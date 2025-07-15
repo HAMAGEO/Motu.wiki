@@ -37,6 +37,7 @@ export const worker = setupWorker(...coinHandlers);
 위에서 만든 핸들러를 등록하기 위해 setupWorker에 넣어준다.
 
 **MSW 작동**
+
 `main.tsx`
 ```
 if (import.meta.env.DEV) {
