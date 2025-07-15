@@ -49,7 +49,7 @@ main.tsx 파일에 개발 환경에서 MSW가 작동될 수 있도록 코드를 
 
 ### Storybook에서 사용하기
 ``` bash
-yarn add msw-storybook-addon
+yarn add msw-storybook-addon@1.10.0
 ```
 
 **.storybook/main.ts 파일 수정**
