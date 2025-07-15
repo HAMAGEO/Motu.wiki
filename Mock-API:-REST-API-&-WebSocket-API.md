@@ -3,8 +3,9 @@
 ### 설치 및 세팅
 
 ``` bash
-yarn add msw
+yarn add msw@1.3.1
 ```
+현재 v2까지 나왔지만, v2보다 v1이 Storybook이나 테스트 시 더 안정적이기 때문에 v1을 설치했다.
 
 **서비스 워커 파일 생성**
 ``` bash
