@@ -85,3 +85,8 @@ const preview = {
   decorators: [mswDecorator]
 };
 ```
+
+## 💥 한계
+로컬 환경에서는 MSW, WebSocket 서버를 띄우기 때문에 문제 없이 Storybook에서 API를 통해 받아온 데이터를 확인할 수 있다. 그러나 Storybook을 배포하게 되면, Storybook은 정적 배포되었기 때문에 Mock API는 동작하지 않는다. 
+- MSW는 Storybook 배포 시 mockServiceWorker.js를 포함해서 배포하면 동작할 수 있다.
+- WebSocket API의 경우 해당 서버를 별도로 배포해야 동작 가능하다.
