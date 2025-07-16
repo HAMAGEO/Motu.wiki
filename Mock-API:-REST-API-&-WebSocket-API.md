@@ -86,6 +86,58 @@ const preview = {
 };
 ```
 
+## WebSocket Mock Server 만들기
+``` bash
+yarn add -D tsx
+```
+
+웹소켓 Mock Server 파일을 저장할 파일을 새로 생성했다.
+
+`mocks/websocket/server.ts`
+``` ts
+import { WebSocketServer } from "ws";
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on("listening", () => {
+  console.log("8080: WebSocket Mock Server is running");
+});
+
+wss.on("connection", (ws) => {
+  ws.on("message", (msg) => {
+    console.log("클라이언트 연결");
+  });
+
+  ws.on("close", () => {
+    console.log("클라이언트 연결 종료");
+  });
+});
+```
+
+서버를 임시로 8080 포트에서 띄우도록 했다.
+
+같은 폴더 내에 tsconfig.json 파일을 생성했다.
+``` json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "rootDir": ".",
+    "outDir": "./dist",
+    "esModuleInterop": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true
+  }
+}
+```
+
+`package.json`
+```json
+"mock:ws": "tsx src/mocks/websocket/server.ts"
+```
+서버를 실행하기 위한 명령을 추가한다.
+<img width="100%" alt="스크린샷 2025-07-16 오후 4 23 21" src="https://github.com/user-attachments/assets/56b36b96-4971-47b3-8c12-1e9897bf2bee" />
+
 ## 💥 한계
 로컬 환경에서는 MSW, WebSocket 서버를 띄우기 때문에 문제 없이 Storybook에서 API를 통해 받아온 데이터를 확인할 수 있다. 그러나 Storybook을 배포하게 되면, Storybook은 정적 배포되었기 때문에 Mock API는 동작하지 않는다. 
 - MSW는 Storybook 배포 시 mockServiceWorker.js를 포함해서 배포하면 동작할 수 있다.
