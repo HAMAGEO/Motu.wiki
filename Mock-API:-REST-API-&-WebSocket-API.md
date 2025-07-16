@@ -88,7 +88,7 @@ const preview = {
 
 ## WebSocket Mock Server 만들기
 ``` bash
-yarn add -D tsx
+yarn add -D typescript tsx ts-node @types/node ws 
 ```
 
 웹소켓 Mock Server 파일을 저장할 파일을 새로 생성했다.
@@ -137,6 +137,17 @@ wss.on("connection", (ws) => {
 ```
 
 서버를 실행하기 위한 명령을 추가한다.
+
+**최종 디렉토리 구조**
+```
+src/
+└── mocks/
+    └── websocket/
+        ├── server.ts
+        └── tsconfig.json
+```
+
+**서버 실행**
 
 <img width="100%" alt="스크린샷 2025-07-16 오후 4 23 21" src="https://github.com/user-attachments/assets/56b36b96-4971-47b3-8c12-1e9897bf2bee" />
 
