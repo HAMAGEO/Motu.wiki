@@ -135,7 +135,9 @@ wss.on("connection", (ws) => {
 ```json
 "mock:ws": "tsx src/mocks/websocket/server.ts"
 ```
+
 서버를 실행하기 위한 명령을 추가한다.
+
 <img width="100%" alt="스크린샷 2025-07-16 오후 4 23 21" src="https://github.com/user-attachments/assets/56b36b96-4971-47b3-8c12-1e9897bf2bee" />
 
 ## 💥 한계
