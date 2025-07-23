@@ -11,6 +11,7 @@
 📋 [코인 목록 컴포넌트 상태 관리](https://github.com/HAMAGEO/hamageo/wiki/코인-목록-컴포넌트-상태-관리) <br/>
 
 **[BE]하마🦛** <br/>
+📁 [도메인 기반 폴더 구조 설계](https://github.com/HAMAGEO/hamageo/wiki/도메인-기반-폴더-구조-설계) <br/>
 
 ## 트러블슈팅
 **[공통]하마아거🐽** <br/>
