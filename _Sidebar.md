@@ -27,7 +27,7 @@
 [💥 TypeScript Strict Mode 설정하기](https://github.com/HAMAGEO/hamageo/wiki/TypeScript-Strict-Mode-설정하기) 
 <br/>
 [🔍 WebSocket과 SSE 알아보기](https://github.com/HAMAGEO/hamageo/wiki/WebSocket과-SSE-알아보기) <br/>
-[🖱️ 페이지네이션과 무한스크롤](https://github.com/HAMAGEO/hamageo/wiki/페이지네이션과-무한스크롤) <br/>
+[🖱️ 페이지네이션과 무한 스크롤](https://github.com/HAMAGEO/hamageo/wiki/페이지네이션과-무한-스크롤) <br/>
 
 **[FE]아거🐊** <br/>
 [📔 Storybook 사용하기](https://github.com/HAMAGEO/hamageo/wiki/Storybook-사용하기) <br/>
