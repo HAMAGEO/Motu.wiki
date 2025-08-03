@@ -10,6 +10,7 @@
 
 **[FE]아거🐊** <br/>
 📋 [코인 목록 컴포넌트 상태 관리](https://github.com/HAMAGEO/hamageo/wiki/코인-목록-컴포넌트-상태-관리) <br/>
+🏃 [Mock API로 빠르게 개발하기]() <br/>
 
 **[BE]하마🦛** <br/>
 📁 [도메인 기반 폴더 구조 설계](https://github.com/HAMAGEO/hamageo/wiki/도메인-기반-폴더-구조-설계) <br/>
