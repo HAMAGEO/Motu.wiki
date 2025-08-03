@@ -11,7 +11,7 @@
 **[FE]아거🐊** <br/>
 📋 [코인 목록 컴포넌트 상태 관리](https://github.com/HAMAGEO/hamageo/wiki/코인-목록-컴포넌트-상태-관리) <br/>
 🏃 [Mock API로 빠르게 개발하기 - 작성 중](https://github.com/HAMAGEO/hamageo/wiki/Mock-API:-REST-API-&-WebSocket-API) <br/>
-📊 [RxJS를 만들어서 복잡한 데이터 흐름을 단순하게 만들기 - 작성 예정]() <br/>
+📊 [RxJS를 만들고 복잡한 데이터 흐름을 단순하게 - 작성 예정]() <br/>
 
 **[BE]하마🦛** <br/>
 📁 [도메인 기반 폴더 구조 설계](https://github.com/HAMAGEO/hamageo/wiki/도메인-기반-폴더-구조-설계) <br/>
