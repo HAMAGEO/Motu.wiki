@@ -156,7 +156,7 @@ interface TradeStrength {
   type: "tradeStrength";
   data: {
     buy: Strength[]; 
-    sellTop5: Strength[];
+    sell: Strength[];
   };
 }
 ```
