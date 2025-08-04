@@ -89,3 +89,57 @@ interface Data {
 - **체결강도 Top5**: 매수 체결 강도가 높은 코인 5개와 매도 체결 강도가 높은 코인 5개
 - **모의투자 순위**: 수익률이 가장 높은 5명의 사용자 
 - **주간 상승률/하락률**: 일주일 간 가장 많이 상승한 코인과 가장 많이 하락한 코인 5개
+
+> 4가지 영역 데이터를 한 번에 보내주기 때문에 타입 구분이 필요하다.
+
+- **비트코인/이더리움 차트 관련 데이터**: coinTrend
+- **체결강도 Top5**: tradeStrength
+- **모의투자 순위**: tradeRank
+- **주간 상승률/하락률**: weeklyChangeRate
+
+`백엔드에서 보내주는 데이터 타입`
+
+비트코인/이더리움 데이터
+```
+interface Candle {
+  candleDateTimeKst: string;
+  openingPrice: number;
+  highPrice: number;
+  lowPrice: number;
+  tradePrice: number;
+  timestamp: number;
+  candleAccTradePrice: number;
+  candleAccTradeVolume: number;
+  firstDayOfPeriod: string;
+}
+
+interface CoinInfo {
+  market: string;
+  tradePrice: number;
+  change: "RISE" | "FALL" | "EVEN";
+  changeRate: number;
+  candle: Candle[];
+}
+
+interface CoinTrend {
+  type: "coinTrend";
+  data: CoinInfo[];
+}
+```
+
+체결강도 데이터
+> Strength는 매수 체결강도와 매도 체결강도 2가지로, buy, sell로 구분한다.
+```
+interface Strength {
+  rank: number;
+  orderSide: "buy" | "sell";
+  market: string;
+  coinName: string;
+  strength: number;
+}
+
+interface TradeStrength {
+  type: "tradeStrength";
+  data: Strength[];
+}
+```
