@@ -51,3 +51,28 @@
   ...
 ]
 ```
+
+> **WebSocket**
+> 특정 코인은 가격이 변동되고 거래량은 증가한다. 이러한 변화를 실시간으로 보내주는 역할을 WebSocket이 수행한다.
+
+`클라이언트의 코인 목록 구독 메세지`
+```
+{ action: "subscribe", type: "coins" }
+```
+코인 목록을 구독하겠다는 구독 메세지를 전송하게 된다.
+
+`백엔드에서 보내주는 메세지`
+
+클라이언트가 구독하겠다는 것이 coins라면, 이를 구독하는 클라이언트에게 변경되는 코인 정보를 전송해준다.
+
+```
+interface Data {
+  market: string;
+  koreanName: string;
+  tradePrice: number;
+  change: "RISE" | "FALL" | "EVEN";
+  changePrice: number;
+  changeRate: number;
+  accTradePrice24h: number;
+;
+```
