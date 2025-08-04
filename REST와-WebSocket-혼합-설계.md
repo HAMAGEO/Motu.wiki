@@ -41,7 +41,7 @@
 
 ---
 
-**코인 목록**
+📋 **코인 목록**
 
 > **REST API**
 > 코인 목록을 처음 받아오기 위해서는 REST API 요청을 보낸다. `/api/coins`로 보내면 모든 코인 목록이 오게 된다.
@@ -92,7 +92,7 @@ interface Data {
 
 ---
 
-**체크포인트**
+☑️ **체크포인트**
 
 체크포인트는 코인 목록과 다르게 여러 정보가 담겨있다. 요청하면 한 번에 보내주지만, 타입 구분이 필요하다.
 
@@ -114,7 +114,7 @@ interface Data {
 
 `백엔드에서 보내주는 데이터 타입`
 
-비트코인/이더리움 데이터
+**비트코인/이더리움 데이터**
 ```
 interface Candle {
   candleDateTimeKst: string;
@@ -142,7 +142,7 @@ interface CoinTrend {
 }
 ```
 
-체결강도 데이터
+**체결강도 데이터**
 > Strength는 매수 체결강도와 매도 체결강도 2가지로, buy, sell로 구분한다.
 ```
 interface Strength {  
@@ -161,7 +161,7 @@ interface TradeStrength {
 }
 ```
 
-모의투자 순위
+**모의투자 순위**
 ```
 interface UserInfo {
   rank: number;
@@ -176,7 +176,7 @@ interface TradeRank {
 }
 ```
 
-주간 상승률/하락률
+**주간 상승률/하락률**
 ```
 interface CoinInfo {
   rank: number;
@@ -273,3 +273,5 @@ const checkpointData = {
   ],
 };
 ```
+
+---
