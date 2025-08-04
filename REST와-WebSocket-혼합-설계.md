@@ -140,17 +140,19 @@ interface CoinTrend {
 체결강도 데이터
 > Strength는 매수 체결강도와 매도 체결강도 2가지로, buy, sell로 구분한다.
 ```
-interface Strength {
+interface Strength {  
   rank: number;
-  type: "buy" | "sell";
   market: string;
   koreanName: string;
-  strength: number;
+  strength: number; 
 }
 
 interface TradeStrength {
   type: "tradeStrength";
-  data: Strength[];
+  data: {
+    buy: Strength[]; 
+    sellTop5: Strength[];
+  };
 }
 ```
 
@@ -192,4 +194,56 @@ interface WeeklyChangeRate {
 interface Checkpoint {
   data: (CoinTrend | TradeStrength | TradeRank | WeeklyChangeRate)[];
 }
+```
+
+`프론트엔드에서 사용 중인 체크포인트 Mock 데이터`
+``` typescript
+const checkpointData = {
+  data: [
+    {
+      type: "coinTrend",
+      data: [
+        {
+          market: "KRW-BTC",
+          tradePrice: 163141000,
+          change: "RISE",
+          changeRate: 0.0040496544,
+          candle: [ ... ]
+        },
+        {
+          market: "KRW-ETH",
+          tradePrice: 3000000,
+          change: "RISE",
+          changeRate: 0.005,
+          candle: [ ... ]
+        },
+      ],
+    },
+    {
+      type: "tradeStrength",
+      data: {
+        buy: [{
+          rank: 1;
+          market: "KRW-BTC";
+          koreanName: "비트코인";
+          strength: 342.43; 
+        }, { ... }, { ... } ],
+        sell: [{
+          rank: 1;
+          market: "KRW-ETH";
+          koreanName: "이더리움";
+          strength: 202.43; 
+        }, { ... }, { ... } ]
+      }
+    },
+    {
+      type: "tradeRank",
+      data: 
+    },
+    {
+      type: "weeklyChangeRate",
+      data: 
+    }
+  ],
+};
 ```
