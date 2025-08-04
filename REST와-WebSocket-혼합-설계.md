@@ -37,6 +37,8 @@
 
 > 응답이 위에서 바로 배열로 나와있지만 실제로 백엔드에서 응답은 `data: 작성된 배열` 형태가 맞다. 메타 데이터가 추가될 수 있기 때문에 이와 같이 구성했다.
 
+> 그림으로 설계했기 때문에 일부 data 필드의 세부 타입은 그림과 다를 수 있다. 흐름 정도가 이렇다는 것을 나타낸 것으로 보면 된다.
+
 ---
 
 **코인 목록**
@@ -162,7 +164,7 @@ interface UserInfo {
   rank: number;
   userName: string;
   returnRate: number;
-  trend: "RISE" | "FALL" | "EVEN";
+  returnSign: "RISE" | "FALL" | "EVEN";
 }
 
 interface TradeRank {
@@ -174,19 +176,18 @@ interface TradeRank {
 주간 상승률/하락률
 ```
 interface CoinInfo {
+  rank: number;
   market: string;
   koreanName: string;
   weeklyChangeRate: number;
 }
 
-interface CoinChangeGroup {
-  type: "RISE" | "FALL";
-  data: CoinInfo[];
-}
-
 interface WeeklyChangeRate {
   type: "weeklyChangeRate";
-  data: CoinChangeGroup[];
+  data: {
+    rise: CoinInfo[],
+    fall: CoinInfo[]
+  }
 }
 ```
 
@@ -243,15 +244,28 @@ const checkpointData = {
         {
           rank: 1;
           userName: "드뮤미";
-          returnRate: 43243.22%;
-          trend: "RISE";
+          returnRate: 43243.22;
+          returnSign: "RISE";
         },
         ...
       ]
     },
     {
       type: "weeklyChangeRate",
-      data: 
+      data: {
+        rise: [ {
+          rank: 1;
+          market: "KRW-BTC";
+          koreanName: "비트코인";
+          weeklyChangeRate: 232.32;
+        }, ... ],
+        fall: [ {
+          rank: 1;
+          market: "KRW-EHT";
+          koreanName: "이더리움";
+          weeklyChangeRate: 23.32;
+        }, ... ],
+      }
     }
   ],
 };
