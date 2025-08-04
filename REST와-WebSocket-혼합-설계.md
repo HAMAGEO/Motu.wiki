@@ -74,5 +74,9 @@ interface Data {
   changePrice: number;
   changeRate: number;
   accTradePrice24h: number;
-;
+}
 ```
+
+**체크포인트**
+
+체크포인트는 코인 목록과 다르게 여러 정보가 담겨있다. 요청하면 한 번에 보내주지만, 타입 구분이 필요하다.
