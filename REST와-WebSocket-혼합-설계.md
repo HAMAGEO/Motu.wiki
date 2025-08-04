@@ -159,6 +159,7 @@ interface TradeStrength {
 모의투자 순위
 ```
 interface UserInfo {
+  rank: number;
   userName: string;
   returnRate: number;
   trend: "RISE" | "FALL" | "EVEN";
@@ -238,7 +239,15 @@ const checkpointData = {
     },
     {
       type: "tradeRank",
-      data: 
+      data: [
+        {
+          rank: 1;
+          userName: "드뮤미";
+          returnRate: 43243.22%;
+          trend: "RISE";
+        },
+        ...
+      ]
     },
     {
       type: "weeklyChangeRate",
