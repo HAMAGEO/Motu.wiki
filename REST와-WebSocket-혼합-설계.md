@@ -275,3 +275,5 @@ const checkpointData = {
 ```
 
 ---
+
+## 코인 상세 페이지
