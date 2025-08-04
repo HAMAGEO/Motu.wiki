@@ -188,6 +188,6 @@ interface WeeklyChangeRate {
 `체크포인트 전체 응답 타입`
 ```
 interface Checkpoint {
-  
+  data: (CoinTrend | TradeStrength | TradeRank | WeeklyChangeRate)[];
 }
 ```
