@@ -184,3 +184,10 @@ interface WeeklyChangeRate {
   data: CoinChangeGroup[];
 }
 ```
+
+`체크포인트 전체 응답 타입`
+```
+interface Checkpoint {
+  
+}
+```
