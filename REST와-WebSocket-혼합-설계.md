@@ -140,14 +140,47 @@ interface CoinTrend {
 ```
 interface Strength {
   rank: number;
-  orderSide: "buy" | "sell";
+  type: "buy" | "sell";
   market: string;
-  coinName: string;
+  koreanName: string;
   strength: number;
 }
 
 interface TradeStrength {
   type: "tradeStrength";
   data: Strength[];
+}
+```
+
+모의투자 순위
+```
+interface UserInfo {
+  userName: string;
+  returnRate: number;
+  trend: "RISE" | "FALL" | "EVEN";
+}
+
+interface TradeRank {
+  type: "tradeRank";
+  data: UserInfo[];
+}
+```
+
+주간 상승률/하락률
+```
+interface CoinInfo {
+  market: string;
+  koreanName: string;
+  weeklyChangeRate: number;
+}
+
+interface CoinChangeGroup {
+  type: "RISE" | "FALL";
+  data: CoinInfo[];
+}
+
+interface WeeklyChangeRate {
+  type: "weeklyChangeRate";
+  data: CoinChangeGroup[];
 }
 ```
