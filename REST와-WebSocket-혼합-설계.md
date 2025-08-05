@@ -295,6 +295,8 @@ const checkpointData = {
 
 <img width="80%" src="https://github.com/user-attachments/assets/d1fbde29-2b29-4f57-a8f3-59cf7235e4cc" />
 
+> 그림에는 누락됐지만, timestamp도 함께 넣어 전달하는 것이 좋을거 같다.
+
 ---
 
 ### 3. 차트 영역
@@ -312,8 +314,17 @@ const checkpointData = {
 - 추가적으로 쿼리 파라미터로 count도 전달해 필요한 캔들 개수를 지정할 수 있다. (기본적으로 200개씩 요청할 예정)
 
 **차트 데이터 타입**
-
-작성 예정
+```
+interface Candle {
+  candleDataTimeKst: string;
+  openingPrice: number;
+  highPrice: number;
+  lowPrice: number;
+  tradePrice: number;
+  timestamp: number;
+  candleAccTradeVolume: number;
+}
+```
 
 ---
 
