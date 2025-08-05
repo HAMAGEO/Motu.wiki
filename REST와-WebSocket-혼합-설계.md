@@ -339,15 +339,30 @@ interface Candle {
 /api/coins/:market
 ```
 
+위로 요청하게 되면 응답으로 반환하는 데이터 타입은 다음과 같다.
+- ticker
+- tradeHistory
+- orderBook
+
 **체결내역**
 
 - **초기 요청**: REST API를 통해 과거 체결내역 50개를 불러온다.
 - **이후 업데이트**: WebSocket으로 tradeHistory를 구독하여 실시간으로 체결이 발생하면 체결내역을 하나씩 받아와 업데이트하고, 이전 데이터를 지우고 새로운 데이터를 채워 50개로 맞춘다.
 
 `데이터 타입`
+```
+interface Trade {
+  price: number;
+  volume: number;
+  timestamp: number;
+  side: "ask" | "bid";
+}
 
-작성 예정
-
+interface TradeHistory {
+  type: "tradeHistory";
+  data: Trade[]
+}
+```
 **호가창**
 
 
