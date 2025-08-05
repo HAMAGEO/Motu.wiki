@@ -375,3 +375,36 @@ interface TradeHistory {
 - ticker 데이터: 오늘을 기준으로 시작한 가격인 시가를 통해 호가창에 있는 가격대가 전일대비 얼마나 변동있는지 %로 표시 (REST API로 요청해서 시가만 참고하면 된다.)
 
 호가창 데이터도 마찬가지로 초기 요청은 REST API를 통해 데이터를 받아오고, 이후 업데이트는 WebSocket을 통해 받아온다.
+
+`데이터 타입`
+```
+interface Order {
+  askPrice: number;
+  bidPrice: number;
+  askSize: number;
+  bidSize: number;
+}
+
+interface OrderBook {
+  type: "orderBook";
+  data: Order[];
+}
+```
+
+`ticker 데이터 타입`
+```
+interface TickerInfo {
+  tradePrice: number;
+  openingPrice: number;
+  highPrice: number;
+  lowPrice: number;
+  change: "RISE" | "FALL" | "EVEN";
+  changePrice: number;
+  changeRate: number;
+}
+
+interface Ticker {
+  type: "ticker";
+  data: TickerInfo[];
+}
+```
