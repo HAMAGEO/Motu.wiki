@@ -6,7 +6,7 @@
 ## 개발 일지
 **[공통]하마아거🐽** <br/>
 🐣 [WebSocket vs SSE: 차트, 체결, 호가창 데이터](https://github.com/HAMAGEO/hamageo/wiki/WebSocket-vs-SSE:-차트,-체결,-호가창-데이터) <br/>
-🤔 [REST + WebSocket 혼합 설계 - 작성 예정](https://github.com/HAMAGEO/hamageo/wiki/REST와-WebSocket-혼합-설계) <br/>
+🤔 [REST + WebSocket 혼합 설계](https://github.com/HAMAGEO/hamageo/wiki/REST와-WebSocket-혼합-설계) <br/>
 
 **[FE]아거🐊** <br/>
 📋 [코인 목록 컴포넌트 상태 관리](https://github.com/HAMAGEO/hamageo/wiki/코인-목록-컴포넌트-상태-관리) <br/>
