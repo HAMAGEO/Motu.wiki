@@ -284,3 +284,8 @@ const checkpointData = {
 - 해당 코인의 호가창
 - 해당 코인의 매매창
 
+<img width="80%" src="https://github.com/user-attachments/assets/151f36a6-09a3-480f-a2d1-91fe3e0876be" />
+
+<img width="80%" src="https://github.com/user-attachments/assets/d1fbde29-2b29-4f57-a8f3-59cf7235e4cc" />
+
+
