@@ -316,7 +316,7 @@ const checkpointData = {
 **차트 데이터 타입**
 ```
 interface Candle {
-  candleDataTimeKst: string;
+  candleDateTimeKst: string;
   openingPrice: number;
   highPrice: number;
   lowPrice: number;
