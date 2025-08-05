@@ -323,6 +323,7 @@ interface Candle {
   tradePrice: number;
   timestamp: number;
   candleAccTradeVolume: number;
+  candleAccTradePrice: number;
 }
 ```
 
