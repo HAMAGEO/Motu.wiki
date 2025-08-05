@@ -408,3 +408,11 @@ interface Ticker {
   data: TickerInfo[];
 }
 ```
+
+따라서 `/api/coins/:market`으로 데이터를 요청하면 받게되는 응답 데이터 타입은 다음과 같다.
+
+``` 
+interface CoinDetailData {
+ data: (Ticker | TradeHistory | OrderBook)[];
+}
+```
